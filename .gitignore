@@ -1,4 +1,5 @@
 signing/
+android/full/
 android/build/
 __pycache__/
 *.pyc
