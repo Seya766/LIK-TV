@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+<rect width="1920" height="1080" fill="#0d0d14"/>
+<g fill="#f3e7e4" transform="translate(320,300) scale(2.2)">
+<rect x="105" y="130" width="62" height="252" rx="31"/>
+<rect x="200" y="200" width="62" height="182" rx="31"/>
+<rect x="296" y="130" width="62" height="252" rx="31"/>
+<path d="M350 300 L430 220 L470 260 L390 340 Z"/>
+<rect x="178" y="150" width="86" height="44" rx="14" fill="#ff4b32"/>
+</g><text x="1180" y="600" fill="#ffffff" font-family="Arial,sans-serif" font-size="260" font-weight="bold">TV</text>
+</svg>

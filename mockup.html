@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>lIK TV — vista previa</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; background:#0a0a10; color:#f6f3f2; font-family: "Segoe UI", Roboto, Arial, sans-serif;
+         padding:36px 42px; display:flex; gap:54px; align-items:flex-start; }
+  h1 { font-size:26px; margin:0 0 4px; letter-spacing:.4px; }
+  .sub { color:#a9a3b3; font-size:13px; margin-bottom:26px; }
+  .label { font-size:12px; letter-spacing:1.6px; text-transform:uppercase; color:#8b8396; margin-bottom:12px; }
+
+  /* phone */
+  .phone { width:360px; height:744px; border-radius:46px; padding:10px;
+           background:linear-gradient(150deg,#3a3a46,#111117 60%); box-shadow:0 30px 70px #000a, inset 0 0 0 2px #ffffff12; }
+  .screen { width:100%; height:100%; border-radius:38px; overflow:hidden; background:#0e0e16;
+            display:flex; flex-direction:column; position:relative; }
+  .status { height:30px; display:flex; justify-content:space-between; align-items:center; padding:0 22px;
+            font-size:11px; color:#cfc9d6; }
+  .appbar { display:flex; align-items:center; gap:14px; padding:14px 20px 18px; }
+  .back { font-size:22px; color:#cfc9d6; }
+  .brand { display:flex; align-items:center; gap:10px; }
+  .brand img { width:34px; height:34px; border-radius:10px; }
+  .brand b { font-size:18px; letter-spacing:.3px; }
+  .hero { padding:4px 22px 14px; display:flex; align-items:center; gap:16px; }
+  .hero img { width:74px; height:74px; border-radius:20px; box-shadow:0 10px 26px #0008; }
+  .hero h2 { font-size:20px; margin:0 0 6px; }
+  .hero p { margin:0; color:#a9a3b3; font-size:12px; line-height:1.5; }
+  .chip { display:inline-block; background:#ff4b3222; color:#ff7861; border:1px solid #ff4b3255;
+          padding:4px 10px; border-radius:999px; font-size:11px; margin-top:8px; }
+  .steps { padding:4px 20px; display:flex; flex-direction:column; gap:12px; }
+  .step { display:flex; gap:14px; align-items:center; background:#181824; border:1px solid #262634;
+          border-radius:18px; padding:15px 16px; }
+  .step.active { border-color:#38bdf8; background:#12202b; }
+  .num { width:30px; height:30px; border-radius:50%; background:#2a2a3a; display:flex; align-items:center;
+         justify-content:center; font-size:13px; color:#b8b2c4; flex:none; }
+  .active .num { background:#38bdf8; color:#06121a; font-weight:bold; }
+  .step b { font-size:13px; display:block; }
+  .step span { font-size:11px; color:#9c96a8; }
+  .bar { margin:18px 22px 0; height:6px; border-radius:6px; background:#262634; overflow:hidden; }
+  .bar > div { width:42%; height:100%; background:linear-gradient(90deg,#38bdf8,#a855f7); }
+  .cta { margin:auto 20px 26px; background:linear-gradient(100deg,#38bdf8,#a855f7); color:#06121a;
+         font-weight:bold; text-align:center; padding:16px; border-radius:18px; font-size:15px; }
+  .foot { position:absolute; bottom:8px; width:100%; text-align:center; font-size:10px; color:#5d576a; }
+
+  /* tv */
+  .tv { width:720px; }
+  .tvframe { border-radius:18px; overflow:hidden; border:3px solid #23232e; box-shadow:0 24px 60px #000a; }
+  .tvframe img { width:100%; display:block; }
+  .tvrow { display:flex; gap:16px; margin-top:18px; }
+  .tile { background:#171720; border:1px solid #282834; border-radius:16px; padding:14px; width:170px; }
+  .tile img { width:100%; height:100px; object-fit:cover; border-radius:10px; }
+  .tile p { font-size:12px; margin:10px 0 0; color:#d9d4e0; }
+  .tile.small img { height:80px; object-fit:contain; background:#0d0d14; }
+  .note { margin-top:22px; color:#9c96a8; font-size:12px; line-height:1.7; max-width:720px; }
+</style>
+</head>
+<body>
+  <div>
+    <div class="label">Instalador Android</div>
+    <div class="phone">
+      <div class="screen">
+        <div class="status"><span>9:41</span><span>▮▮▮  🔋</span></div>
+        <div class="appbar">
+          <span class="back">‹</span>
+          <div class="brand"><img src="mockup_assets/icon512.png"><b>Instalar lIK TV</b></div>
+        </div>
+        <div class="hero">
+          <img src="mockup_assets/icon512.png">
+          <div>
+            <h2>lIK TV</h2>
+            <p>Instala el widget en tu Samsung Tizen TV.</p>
+            <span class="chip">v0.1.0</span>
+          </div>
+        </div>
+        <div class="steps">
+          <div class="step"><div class="num">✓</div><div><b>Cuenta Samsung</b><span>Sesión lista</span></div></div>
+          <div class="step active"><div class="num">2</div><div><b>Tu televisor</b><span>Samsung · 192.168.1.24</span></div></div>
+          <div class="step"><div class="num">3</div><div><b>Instalar</b><span>Descargar y firmar el paquete</span></div></div>
+        </div>
+        <div class="bar"><div></div></div>
+        <div class="cta">Continuar</div>
+        <div class="foot">com.liktv.installer · 0.1.0</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tv">
+    <div class="label">Pantalla de inicio de Android TV</div>
+    <div class="tvframe"><img src="mockup_assets/banner.png"></div>
+    <div class="tvrow">
+      <div class="tile"><img src="mockup_assets/banner.png"><p>lIK TV</p></div>
+      <div class="tile small"><img src="mockup_assets/icon512.png"><p>Icono launcher</p></div>
+      <div class="tile small"><img src="mockup_assets/icon1024.png"><p>Icono 1024</p></div>
+    </div>
+    <p class="note">
+      El APK usa el icono adaptativo con la “lik” dentro de la zona segura (máscara circular) y la versión
+      monocromática para temas de Android 13+. El banner 320×180 aparece en la fila de Android TV.
+      El widget Tizen usa <b>icon.png</b> de 512×512 y el banner 1920×1080 con el “TV” rojo encendido.
+    </p>
+  </div>
+</body>
+</html>

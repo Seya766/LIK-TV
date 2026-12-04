@@ -1,0 +1,5 @@
+signing/
+android/build/
+__pycache__/
+*.pyc
+*.idsig

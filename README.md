@@ -40,8 +40,25 @@ Genera `dist/LIK-TV.wgt` **sin firma**. Para instalarlo en una TV Samsung hace f
 - ✅ Release v0.1.0: https://github.com/Seya766/LIK-TV/releases/tag/v0.1.0 con `LIK-TV.wgt` y `LIK-TV-Installer.apk`. El instalador ya busca el asset `LIK-TV.wgt` en este repo.
 - ✅ Enlaces externos de marca (Telegram, Ko-fi, telegra.ph) reemplazados por enlaces al repo.
 
+## Logo integrado (v0.1.1)
+
+Los assets de `C:\Users\Camilo\Desktop\LikTV\final` ya están dentro:
+
+- Android: icono adaptativo (normal, redondo, background/foreground/monochrome) en todas las densidades, banner 320×180 y banner declarado en el manifiesto (`android:banner`).
+- Tizen: `icon.png` 512×512 (config.xml apunta a él), `icon_512x423.png`, `icon_117.png`, `banner_1920x1080.png`, splash con el render 3D y SVGs nuevos.
+- Referencia visual: `mockup.png` / `mockup.html`.
+
+## Firma del WGT
+
+`sign_wgt.py` genera las firmas XML (RSA-SHA256, exclusive c14n) y `verify_signature.py` las valida.
+
+⚠️ La firma incluida usa **certificados autofirmados de prueba** (`signing/`). Está firmado estructuralmente, pero una TV Samsung real solo acepta certificados author/distributor emitidos por Samsung (SVDCA) con tu cuenta. Para firmar de verdad:
+
+```bat
+python sign_wgt.py --author-cert author.pem --author-key author.key --dist-cert distributor.pem --dist-key distributor.key
+```
+
 ## Pendiente
 
-1. Logo/icono del usuario → reemplazar los PNG indicados en `branding/README.md`.
-2. Firmar el WGT con el certificado author/distributor del TV (flujo SVDCA). Requiere la cuenta Samsung del televisor; no se puede hacer sin esa credencial.
-3. Migrar relays/endpoints del portal IPTV original a infraestructura propia (hoy se conservan para que siga funcionando).
+1. Obtener los certificados Samsung (author/distributor) y re-firmar el WGT con el comando de arriba.
+2. Migrar relays/endpoints del portal IPTV original a infraestructura propia (hoy se conservan para que siga funcionando).

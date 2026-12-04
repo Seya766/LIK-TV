@@ -1,0 +1,5217 @@
+.class Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;
+.super Ljava/lang/Object;
+
+
+# static fields
+.field public static final ANY_POLICY:Ljava/lang/String; = "2.5.29.32.0"
+
+.field public static final AUTHORITY_KEY_IDENTIFIER:Ljava/lang/String;
+
+.field public static final BASIC_CONSTRAINTS:Ljava/lang/String;
+
+.field public static final CERTIFICATE_POLICIES:Ljava/lang/String;
+
+.field public static final CRL_DISTRIBUTION_POINTS:Ljava/lang/String;
+
+.field public static final CRL_NUMBER:Ljava/lang/String;
+
+.field protected static final CRL_SIGN:I = 0x6
+
+.field public static final DELTA_CRL_INDICATOR:Ljava/lang/String;
+
+.field public static final FRESHEST_CRL:Ljava/lang/String;
+
+.field public static final INHIBIT_ANY_POLICY:Ljava/lang/String;
+
+.field public static final ISSUING_DISTRIBUTION_POINT:Ljava/lang/String;
+
+.field protected static final KEY_CERT_SIGN:I = 0x5
+
+.field public static final KEY_USAGE:Ljava/lang/String;
+
+.field public static final NAME_CONSTRAINTS:Ljava/lang/String;
+
+.field public static final POLICY_CONSTRAINTS:Ljava/lang/String;
+
+.field public static final POLICY_MAPPINGS:Ljava/lang/String;
+
+.field public static final REASON_CODE:Ljava/lang/String;
+
+.field public static final SUBJECT_ALTERNATIVE_NAME:Ljava/lang/String;
+
+.field static final crlReasons:[Ljava/lang/String;
+
+.field private static final crlSignersInProgress:Ljava/lang/ThreadLocal;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "Ljava/lang/ThreadLocal<",
+            "Ljava/util/Set<",
+            "Ljava/security/cert/X509Certificate;",
+            ">;>;"
+        }
+    .end annotation
+.end field
+
+.field private static final revChkClass:Ljava/lang/Class;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 3
+
+    const-class v0, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;
+
+    const-string v1, "java.security.cert.PKIXRevocationChecker"
+
+    invoke-static {v0, v1}, Lorg/bouncycastle/jcajce/provider/symmetric/util/ClassUtil;->loadClass(Ljava/lang/Class;Ljava/lang/String;)Ljava/lang/Class;
+
+    move-result-object v0
+
+    sput-object v0, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->revChkClass:Ljava/lang/Class;
+
+    sget-object v0, Lorg/bouncycastle/asn1/x509/Extension;->certificatePolicies:Lorg/bouncycastle/asn1/ASN1ObjectIdentifier;
+
+    invoke-virtual {v0}, Lorg/bouncycastle/asn1/ASN1ObjectIdentifier;->getId()Ljava/lang/String;
+
+    move-result-object v0
+
+    sput-object v0, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->CERTIFICATE_POLICIES:Ljava/lang/String;
+
+    sget-object v0, Lorg/bouncycastle/asn1/x509/Extension;->policyMappings:Lorg/bouncycastle/asn1/ASN1ObjectIdentifier;
+
+    invoke-virtual {v0}, Lorg/bouncycastle/asn1/ASN1ObjectIdentifier;->getId()Ljava/lang/String;
+
+    move-result-object v0
+
+    sput-object v0, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->POLICY_MAPPINGS:Ljava/lang/String;
+
+    sget-object v0, Lorg/bouncycastle/asn1/x509/Extension;->inhibitAnyPolicy:Lorg/bouncycastle/asn1/ASN1ObjectIdentifier;
+
+    invoke-virtual {v0}, Lorg/bouncycastle/asn1/ASN1ObjectIdentifier;->getId()Ljava/lang/String;
+
+    move-result-object v0
+
+    sput-object v0, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->INHIBIT_ANY_POLICY:Ljava/lang/String;
+
+    sget-object v0, Lorg/bouncycastle/asn1/x509/Extension;->issuingDistributionPoint:Lorg/bouncycastle/asn1/ASN1ObjectIdentifier;
+
+    invoke-virtual {v0}, Lorg/bouncycastle/asn1/ASN1ObjectIdentifier;->getId()Ljava/lang/String;
+
+    move-result-object v0
+
+    sput-object v0, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->ISSUING_DISTRIBUTION_POINT:Ljava/lang/String;
+
+    sget-object v0, Lorg/bouncycastle/asn1/x509/Extension;->freshestCRL:Lorg/bouncycastle/asn1/ASN1ObjectIdentifier;
+
+    invoke-virtual {v0}, Lorg/bouncycastle/asn1/ASN1ObjectIdentifier;->getId()Ljava/lang/String;
+
+    move-result-object v0
+
+    sput-object v0, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->FRESHEST_CRL:Ljava/lang/String;
+
+    sget-object v0, Lorg/bouncycastle/asn1/x509/Extension;->deltaCRLIndicator:Lorg/bouncycastle/asn1/ASN1ObjectIdentifier;
+
+    invoke-virtual {v0}, Lorg/bouncycastle/asn1/ASN1ObjectIdentifier;->getId()Ljava/lang/String;
+
+    move-result-object v0
+
+    sput-object v0, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->DELTA_CRL_INDICATOR:Ljava/lang/String;
+
+    sget-object v0, Lorg/bouncycastle/asn1/x509/Extension;->policyConstraints:Lorg/bouncycastle/asn1/ASN1ObjectIdentifier;
+
+    invoke-virtual {v0}, Lorg/bouncycastle/asn1/ASN1ObjectIdentifier;->getId()Ljava/lang/String;
+
+    move-result-object v0
+
+    sput-object v0, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->POLICY_CONSTRAINTS:Ljava/lang/String;
+
+    sget-object v0, Lorg/bouncycastle/asn1/x509/Extension;->basicConstraints:Lorg/bouncycastle/asn1/ASN1ObjectIdentifier;
+
+    invoke-virtual {v0}, Lorg/bouncycastle/asn1/ASN1ObjectIdentifier;->getId()Ljava/lang/String;
+
+    move-result-object v0
+
+    sput-object v0, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->BASIC_CONSTRAINTS:Ljava/lang/String;
+
+    sget-object v0, Lorg/bouncycastle/asn1/x509/Extension;->cRLDistributionPoints:Lorg/bouncycastle/asn1/ASN1ObjectIdentifier;
+
+    invoke-virtual {v0}, Lorg/bouncycastle/asn1/ASN1ObjectIdentifier;->getId()Ljava/lang/String;
+
+    move-result-object v0
+
+    sput-object v0, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->CRL_DISTRIBUTION_POINTS:Ljava/lang/String;
+
+    sget-object v0, Lorg/bouncycastle/asn1/x509/Extension;->subjectAlternativeName:Lorg/bouncycastle/asn1/ASN1ObjectIdentifier;
+
+    invoke-virtual {v0}, Lorg/bouncycastle/asn1/ASN1ObjectIdentifier;->getId()Ljava/lang/String;
+
+    move-result-object v0
+
+    sput-object v0, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->SUBJECT_ALTERNATIVE_NAME:Ljava/lang/String;
+
+    sget-object v0, Lorg/bouncycastle/asn1/x509/Extension;->nameConstraints:Lorg/bouncycastle/asn1/ASN1ObjectIdentifier;
+
+    invoke-virtual {v0}, Lorg/bouncycastle/asn1/ASN1ObjectIdentifier;->getId()Ljava/lang/String;
+
+    move-result-object v0
+
+    sput-object v0, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->NAME_CONSTRAINTS:Ljava/lang/String;
+
+    sget-object v0, Lorg/bouncycastle/asn1/x509/Extension;->authorityKeyIdentifier:Lorg/bouncycastle/asn1/ASN1ObjectIdentifier;
+
+    invoke-virtual {v0}, Lorg/bouncycastle/asn1/ASN1ObjectIdentifier;->getId()Ljava/lang/String;
+
+    move-result-object v0
+
+    sput-object v0, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->AUTHORITY_KEY_IDENTIFIER:Ljava/lang/String;
+
+    sget-object v0, Lorg/bouncycastle/asn1/x509/Extension;->keyUsage:Lorg/bouncycastle/asn1/ASN1ObjectIdentifier;
+
+    invoke-virtual {v0}, Lorg/bouncycastle/asn1/ASN1ObjectIdentifier;->getId()Ljava/lang/String;
+
+    move-result-object v0
+
+    sput-object v0, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->KEY_USAGE:Ljava/lang/String;
+
+    sget-object v0, Lorg/bouncycastle/asn1/x509/Extension;->cRLNumber:Lorg/bouncycastle/asn1/ASN1ObjectIdentifier;
+
+    invoke-virtual {v0}, Lorg/bouncycastle/asn1/ASN1ObjectIdentifier;->getId()Ljava/lang/String;
+
+    move-result-object v0
+
+    sput-object v0, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->CRL_NUMBER:Ljava/lang/String;
+
+    sget-object v0, Lorg/bouncycastle/asn1/x509/Extension;->reasonCode:Lorg/bouncycastle/asn1/ASN1ObjectIdentifier;
+
+    invoke-virtual {v0}, Lorg/bouncycastle/asn1/ASN1ObjectIdentifier;->getId()Ljava/lang/String;
+
+    move-result-object v0
+
+    sput-object v0, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->REASON_CODE:Ljava/lang/String;
+
+    new-instance v0, Ljava/lang/ThreadLocal;
+
+    invoke-direct {v0}, Ljava/lang/ThreadLocal;-><init>()V
+
+    sput-object v0, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->crlSignersInProgress:Ljava/lang/ThreadLocal;
+
+    const/16 v0, 0xb
+
+    new-array v0, v0, [Ljava/lang/String;
+
+    const/4 v1, 0x0
+
+    const-string v2, "unspecified"
+
+    aput-object v2, v0, v1
+
+    const/4 v1, 0x1
+
+    const-string v2, "keyCompromise"
+
+    aput-object v2, v0, v1
+
+    const/4 v1, 0x2
+
+    const-string v2, "cACompromise"
+
+    aput-object v2, v0, v1
+
+    const/4 v1, 0x3
+
+    const-string v2, "affiliationChanged"
+
+    aput-object v2, v0, v1
+
+    const/4 v1, 0x4
+
+    const-string v2, "superseded"
+
+    aput-object v2, v0, v1
+
+    const/4 v1, 0x5
+
+    const-string v2, "cessationOfOperation"
+
+    aput-object v2, v0, v1
+
+    const/4 v1, 0x6
+
+    const-string v2, "certificateHold"
+
+    aput-object v2, v0, v1
+
+    const/4 v1, 0x7
+
+    const-string v2, "unknown"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x8
+
+    const-string v2, "removeFromCRL"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x9
+
+    const-string v2, "privilegeWithdrawn"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0xa
+
+    const-string v2, "aACompromise"
+
+    aput-object v2, v0, v1
+
+    sput-object v0, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->crlReasons:[Ljava/lang/String;
+
+    return-void
+.end method
+
+.method constructor <init>()V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+.method private static checkCRL(Lorg/bouncycastle/jcajce/PKIXCertRevocationCheckerParameters;Lorg/bouncycastle/asn1/x509/DistributionPoint;Lorg/bouncycastle/jcajce/PKIXExtendedParameters;Ljava/util/Date;Ljava/util/Date;Ljava/security/cert/X509Certificate;Ljava/security/cert/X509Certificate;Ljava/security/PublicKey;Lorg/bouncycastle/jce/provider/CertStatus;Lorg/bouncycastle/jce/provider/ReasonsMask;Ljava/util/List;Lorg/bouncycastle/jcajce/util/JcaJceHelper;)V
+    .locals 18
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Lorg/bouncycastle/jce/provider/AnnotatedException;,
+            Lorg/bouncycastle/jce/provider/RecoverableCertPathValidatorException;
+        }
+    .end annotation
+
+    move-object/from16 v1, p1
+
+    move-object/from16 v2, p4
+
+    move-object/from16 v4, p5
+
+    move-object/from16 v10, p8
+
+    move-object/from16 v11, p9
+
+    invoke-virtual {v2}, Ljava/util/Date;->getTime()J
+
+    move-result-wide v5
+
+    invoke-virtual/range {p3 .. p3}, Ljava/util/Date;->getTime()J
+
+    move-result-wide v7
+
+    cmp-long v0, v5, v7
+
+    if-gtz v0, :cond_8
+
+    move-object/from16 v0, p0
+
+    move-object/from16 v7, p2
+
+    invoke-static {v0, v1, v4, v7, v2}, Lorg/bouncycastle/jce/provider/CertPathValidatorUtilities;->getCompleteCRLs(Lorg/bouncycastle/jcajce/PKIXCertRevocationCheckerParameters;Lorg/bouncycastle/asn1/x509/DistributionPoint;Ljava/lang/Object;Lorg/bouncycastle/jcajce/PKIXExtendedParameters;Ljava/util/Date;)Ljava/util/Set;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
+
+    move-result-object v12
+
+    const/4 v0, 0x0
+
+    const/4 v3, 0x0
+
+    move v13, v0
+
+    move-object v0, v3
+
+    :goto_0
+    invoke-interface {v12}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v3
+
+    if-eqz v3, :cond_6
+
+    invoke-virtual {v10}, Lorg/bouncycastle/jce/provider/CertStatus;->getCertStatus()I
+
+    move-result v3
+
+    const/16 v14, 0xb
+
+    if-ne v3, v14, :cond_6
+
+    invoke-virtual {v11}, Lorg/bouncycastle/jce/provider/ReasonsMask;->isAllReasons()Z
+
+    move-result v3
+
+    if-nez v3, :cond_6
+
+    :try_start_0
+    invoke-interface {v12}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v3
+
+    check-cast v3, Ljava/security/cert/X509CRL;
+
+    const-string v5, "CRL contains unsupported critical extensions."
+
+    invoke-static {v3, v5}, Lorg/bouncycastle/jce/provider/CertPathValidatorUtilities;->checkCRLCriticalExtensions(Ljava/security/cert/X509CRL;Ljava/lang/String;)V
+
+    invoke-static {v3, v1}, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->processCRLD(Ljava/security/cert/X509CRL;Lorg/bouncycastle/asn1/x509/DistributionPoint;)Lorg/bouncycastle/jce/provider/ReasonsMask;
+
+    move-result-object v15
+
+    invoke-virtual {v11, v15}, Lorg/bouncycastle/jce/provider/ReasonsMask;->hasNewReasons(Lorg/bouncycastle/jce/provider/ReasonsMask;)Z
+
+    move-result v5
+    :try_end_0
+    .catch Lorg/bouncycastle/jce/provider/AnnotatedException; {:try_start_0 .. :try_end_0} :catch_1
+
+    if-nez v5, :cond_0
+
+    goto :goto_0
+
+    :cond_0
+    move-object/from16 v5, p6
+
+    move-object/from16 v6, p7
+
+    move-object/from16 v8, p10
+
+    move-object/from16 v9, p11
+
+    :try_start_1
+    invoke-static/range {v3 .. v9}, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->processCRLF(Ljava/security/cert/X509CRL;Ljava/lang/Object;Ljava/security/cert/X509Certificate;Ljava/security/PublicKey;Lorg/bouncycastle/jcajce/PKIXExtendedParameters;Ljava/util/List;Lorg/bouncycastle/jcajce/util/JcaJceHelper;)Ljava/util/Set;
+
+    move-result-object v14
+    :try_end_1
+    .catch Lorg/bouncycastle/jce/provider/AnnotatedException; {:try_start_1 .. :try_end_1} :catch_0
+
+    :try_start_2
+    invoke-static {v3, v14}, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->processCRLG(Ljava/security/cert/X509CRL;Ljava/util/Set;)Ljava/security/PublicKey;
+
+    move-result-object v5
+
+    invoke-virtual/range {p2 .. p2}, Lorg/bouncycastle/jcajce/PKIXExtendedParameters;->getValidityModel()I
+
+    move-result v6
+
+    const/4 v7, 0x1
+
+    if-eq v6, v7, :cond_2
+
+    invoke-virtual {v4}, Ljava/security/cert/X509Certificate;->getNotAfter()Ljava/util/Date;
+
+    move-result-object v6
+
+    invoke-virtual {v6}, Ljava/util/Date;->getTime()J
+
+    move-result-wide v8
+
+    invoke-virtual {v3}, Ljava/security/cert/X509CRL;->getThisUpdate()Ljava/util/Date;
+
+    move-result-object v6
+
+    invoke-virtual {v6}, Ljava/util/Date;->getTime()J
+
+    move-result-wide v16
+
+    cmp-long v6, v8, v16
+
+    if-ltz v6, :cond_1
+
+    goto :goto_1
+
+    :cond_1
+    new-instance v0, Lorg/bouncycastle/jce/provider/AnnotatedException;
+
+    const-string v3, "No valid CRL for current time found."
+
+    invoke-direct {v0, v3}, Lorg/bouncycastle/jce/provider/AnnotatedException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+
+    :cond_2
+    :goto_1
+    invoke-static {v1, v4, v3}, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->processCRLB1(Lorg/bouncycastle/asn1/x509/DistributionPoint;Ljava/lang/Object;Ljava/security/cert/X509CRL;)V
+
+    invoke-static {v1, v4, v3}, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->processCRLB2(Lorg/bouncycastle/asn1/x509/DistributionPoint;Ljava/lang/Object;Ljava/security/cert/X509CRL;)V
+
+    invoke-virtual/range {p2 .. p2}, Lorg/bouncycastle/jcajce/PKIXExtendedParameters;->isUseDeltasEnabled()Z
+
+    move-result v6
+
+    if-eqz v6, :cond_3
+
+    invoke-virtual/range {p2 .. p2}, Lorg/bouncycastle/jcajce/PKIXExtendedParameters;->getCertStores()Ljava/util/List;
+
+    move-result-object v6
+
+    invoke-virtual/range {p2 .. p2}, Lorg/bouncycastle/jcajce/PKIXExtendedParameters;->getCRLStores()Ljava/util/List;
+
+    move-result-object v8
+    :try_end_2
+    .catch Lorg/bouncycastle/jce/provider/AnnotatedException; {:try_start_2 .. :try_end_2} :catch_1
+
+    move-object/from16 v9, p11
+
+    :try_start_3
+    invoke-static {v2, v3, v6, v8, v9}, Lorg/bouncycastle/jce/provider/CertPathValidatorUtilities;->getDeltaCRLs(Ljava/util/Date;Ljava/security/cert/X509CRL;Ljava/util/List;Ljava/util/List;Lorg/bouncycastle/jcajce/util/JcaJceHelper;)Ljava/util/Set;
+
+    move-result-object v6
+
+    invoke-static {v6, v5}, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->processCRLH(Ljava/util/Set;Ljava/security/PublicKey;)Ljava/security/cert/X509CRL;
+
+    move-result-object v5
+
+    if-eqz v5, :cond_4
+
+    const-string v6, "Delta CRL contains unsupported critical extensions."
+
+    invoke-static {v5, v6}, Lorg/bouncycastle/jce/provider/CertPathValidatorUtilities;->checkCRLCriticalExtensions(Ljava/security/cert/X509CRL;Ljava/lang/String;)V
+
+    invoke-static {v5, v3}, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->processCRLC(Ljava/security/cert/X509CRL;Ljava/security/cert/X509CRL;)V
+
+    invoke-static {v2, v5, v4, v10}, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->processCRLI(Ljava/util/Date;Ljava/security/cert/X509CRL;Ljava/lang/Object;Lorg/bouncycastle/jce/provider/CertStatus;)V
+
+    goto :goto_2
+
+    :cond_3
+    move-object/from16 v9, p11
+
+    :cond_4
+    :goto_2
+    invoke-static {v2, v3, v4, v10}, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->processCRLJ(Ljava/util/Date;Ljava/security/cert/X509CRL;Ljava/lang/Object;Lorg/bouncycastle/jce/provider/CertStatus;)V
+
+    invoke-virtual {v10}, Lorg/bouncycastle/jce/provider/CertStatus;->getCertStatus()I
+
+    move-result v3
+
+    const/16 v5, 0x8
+
+    if-ne v3, v5, :cond_5
+
+    const/16 v3, 0xb
+
+    invoke-virtual {v10, v3}, Lorg/bouncycastle/jce/provider/CertStatus;->setCertStatus(I)V
+
+    :cond_5
+    invoke-virtual {v11, v15}, Lorg/bouncycastle/jce/provider/ReasonsMask;->addReasons(Lorg/bouncycastle/jce/provider/ReasonsMask;)V
+    :try_end_3
+    .catch Lorg/bouncycastle/jce/provider/AnnotatedException; {:try_start_3 .. :try_end_3} :catch_0
+
+    move v13, v7
+
+    goto :goto_3
+
+    :catch_0
+    move-exception v0
+
+    goto :goto_3
+
+    :catch_1
+    move-exception v0
+
+    move-object/from16 v9, p11
+
+    :goto_3
+    move-object/from16 v7, p2
+
+    goto/16 :goto_0
+
+    :cond_6
+    if-eqz v13, :cond_7
+
+    return-void
+
+    :cond_7
+    throw v0
+
+    :cond_8
+    new-instance v0, Lorg/bouncycastle/jce/provider/AnnotatedException;
+
+    const-string v1, "Validation time is in future."
+
+    invoke-direct {v0, v1}, Lorg/bouncycastle/jce/provider/AnnotatedException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+.end method
+
+.method protected static checkCRLs(Lorg/bouncycastle/jcajce/PKIXCertRevocationCheckerParameters;Lorg/bouncycastle/jcajce/PKIXExtendedParameters;Ljava/util/Date;Ljava/util/Date;Ljava/security/cert/X509Certificate;Ljava/security/cert/X509Certificate;Ljava/security/PublicKey;Ljava/util/List;Lorg/bouncycastle/jcajce/util/JcaJceHelper;)V
+    .locals 19
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Lorg/bouncycastle/jce/provider/AnnotatedException;,
+            Lorg/bouncycastle/jce/provider/RecoverableCertPathValidatorException;
+        }
+    .end annotation
+
+    move-object/from16 v1, p1
+
+    :try_start_0
+    sget-object v0, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->CRL_DISTRIBUTION_POINTS:Ljava/lang/String;
+
+    move-object/from16 v7, p4
+
+    invoke-static {v7, v0}, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->getExtensionValue(Ljava/security/cert/X509Extension;Ljava/lang/String;)Lorg/bouncycastle/asn1/ASN1Primitive;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lorg/bouncycastle/asn1/x509/CRLDistPoint;->getInstance(Ljava/lang/Object;)Lorg/bouncycastle/asn1/x509/CRLDistPoint;
+
+    move-result-object v0
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_7
+
+    move-object/from16 v5, p3
+
+    move-object/from16 v12, p8
+
+    :try_start_1
+    invoke-static {v0, v1, v5, v12}, Lorg/bouncycastle/jce/provider/CertPathValidatorUtilities;->getAdditionalStoresFromCRLDistributionPoint(Lorg/bouncycastle/asn1/x509/CRLDistPoint;Lorg/bouncycastle/jcajce/PKIXExtendedParameters;Ljava/util/Date;Lorg/bouncycastle/jcajce/util/JcaJceHelper;)Ljava/util/List;
+
+    move-result-object v2
+    :try_end_1
+    .catch Lorg/bouncycastle/jce/provider/AnnotatedException; {:try_start_1 .. :try_end_1} :catch_6
+
+    new-instance v3, Lorg/bouncycastle/jcajce/PKIXExtendedParameters$Builder;
+
+    invoke-direct {v3, v1}, Lorg/bouncycastle/jcajce/PKIXExtendedParameters$Builder;-><init>(Lorg/bouncycastle/jcajce/PKIXExtendedParameters;)V
+
+    invoke-interface {v2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v2
+
+    :goto_0
+    invoke-interface {v2}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v4
+
+    if-eqz v4, :cond_0
+
+    invoke-interface {v2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v4
+
+    check-cast v4, Lorg/bouncycastle/jcajce/PKIXCRLStore;
+
+    invoke-virtual {v3, v4}, Lorg/bouncycastle/jcajce/PKIXExtendedParameters$Builder;->addCRLStore(Lorg/bouncycastle/jcajce/PKIXCRLStore;)Lorg/bouncycastle/jcajce/PKIXExtendedParameters$Builder;
+
+    goto :goto_0
+
+    :cond_0
+    invoke-virtual {v3}, Lorg/bouncycastle/jcajce/PKIXExtendedParameters$Builder;->build()Lorg/bouncycastle/jcajce/PKIXExtendedParameters;
+
+    move-result-object v4
+
+    new-instance v9, Lorg/bouncycastle/jce/provider/CertStatus;
+
+    invoke-direct {v9}, Lorg/bouncycastle/jce/provider/CertStatus;-><init>()V
+
+    new-instance v10, Lorg/bouncycastle/jce/provider/ReasonsMask;
+
+    invoke-direct {v10}, Lorg/bouncycastle/jce/provider/ReasonsMask;-><init>()V
+
+    const/4 v15, 0x0
+
+    const/4 v2, 0x0
+
+    const/16 v3, 0xb
+
+    if-eqz v0, :cond_2
+
+    :try_start_2
+    invoke-virtual {v0}, Lorg/bouncycastle/asn1/x509/CRLDistPoint;->getDistributionPoints()[Lorg/bouncycastle/asn1/x509/DistributionPoint;
+
+    move-result-object v6
+    :try_end_2
+    .catch Ljava/lang/Exception; {:try_start_2 .. :try_end_2} :catch_2
+
+    if-eqz v6, :cond_2
+
+    move-object v0, v2
+
+    move v8, v15
+
+    move/from16 v16, v8
+
+    :goto_1
+    array-length v11, v6
+
+    if-ge v8, v11, :cond_1
+
+    invoke-virtual {v9}, Lorg/bouncycastle/jce/provider/CertStatus;->getCertStatus()I
+
+    move-result v11
+
+    if-ne v11, v3, :cond_1
+
+    invoke-virtual {v10}, Lorg/bouncycastle/jce/provider/ReasonsMask;->isAllReasons()Z
+
+    move-result v11
+
+    if-nez v11, :cond_1
+
+    move v11, v3
+
+    :try_start_3
+    aget-object v3, v6, v8
+    :try_end_3
+    .catch Lorg/bouncycastle/jce/provider/AnnotatedException; {:try_start_3 .. :try_end_3} :catch_1
+
+    move-object/from16 v2, p0
+
+    move-object/from16 v17, v6
+
+    move/from16 v18, v8
+
+    move v14, v11
+
+    move-object v13, v12
+
+    move-object/from16 v8, p5
+
+    move-object/from16 v12, p7
+
+    move-object v6, v5
+
+    move-object v11, v10
+
+    move-object/from16 v5, p2
+
+    move-object v10, v9
+
+    move-object/from16 v9, p6
+
+    :try_start_4
+    invoke-static/range {v2 .. v13}, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->checkCRL(Lorg/bouncycastle/jcajce/PKIXCertRevocationCheckerParameters;Lorg/bouncycastle/asn1/x509/DistributionPoint;Lorg/bouncycastle/jcajce/PKIXExtendedParameters;Ljava/util/Date;Ljava/util/Date;Ljava/security/cert/X509Certificate;Ljava/security/cert/X509Certificate;Ljava/security/PublicKey;Lorg/bouncycastle/jce/provider/CertStatus;Lorg/bouncycastle/jce/provider/ReasonsMask;Ljava/util/List;Lorg/bouncycastle/jcajce/util/JcaJceHelper;)V
+    :try_end_4
+    .catch Lorg/bouncycastle/jce/provider/AnnotatedException; {:try_start_4 .. :try_end_4} :catch_0
+
+    move-object v9, v10
+
+    move-object v10, v11
+
+    const/16 v16, 0x1
+
+    goto :goto_2
+
+    :catch_0
+    move-exception v0
+
+    move-object v9, v10
+
+    move-object v10, v11
+
+    goto :goto_2
+
+    :catch_1
+    move-exception v0
+
+    move-object/from16 v17, v6
+
+    move/from16 v18, v8
+
+    move v14, v11
+
+    :goto_2
+    add-int/lit8 v8, v18, 0x1
+
+    move-object/from16 v5, p3
+
+    move-object/from16 v7, p4
+
+    move-object/from16 v12, p8
+
+    move v3, v14
+
+    move-object/from16 v6, v17
+
+    const/4 v2, 0x0
+
+    goto :goto_1
+
+    :cond_1
+    move v14, v3
+
+    move-object v13, v0
+
+    goto :goto_3
+
+    :catch_2
+    move-exception v0
+
+    new-instance v1, Lorg/bouncycastle/jce/provider/AnnotatedException;
+
+    const-string v2, "Distribution points could not be read."
+
+    invoke-direct {v1, v2, v0}, Lorg/bouncycastle/jce/provider/AnnotatedException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    throw v1
+
+    :cond_2
+    move v14, v3
+
+    move/from16 v16, v15
+
+    const/4 v13, 0x0
+
+    :goto_3
+    invoke-virtual {v9}, Lorg/bouncycastle/jce/provider/CertStatus;->getCertStatus()I
+
+    move-result v0
+
+    if-ne v0, v14, :cond_4
+
+    invoke-virtual {v10}, Lorg/bouncycastle/jce/provider/ReasonsMask;->isAllReasons()Z
+
+    move-result v0
+
+    if-nez v0, :cond_4
+
+    :try_start_5
+    invoke-static/range {p4 .. p4}, Lorg/bouncycastle/jce/provider/PrincipalUtils;->getIssuerPrincipal(Ljava/security/cert/X509Certificate;)Lorg/bouncycastle/asn1/x500/X500Name;
+
+    move-result-object v0
+    :try_end_5
+    .catch Ljava/lang/RuntimeException; {:try_start_5 .. :try_end_5} :catch_5
+    .catch Lorg/bouncycastle/jce/provider/AnnotatedException; {:try_start_5 .. :try_end_5} :catch_4
+    .catch Lorg/bouncycastle/jce/provider/RecoverableCertPathValidatorException; {:try_start_5 .. :try_end_5} :catch_3
+
+    :try_start_6
+    new-instance v2, Lorg/bouncycastle/asn1/x509/DistributionPoint;
+
+    new-instance v3, Lorg/bouncycastle/asn1/x509/DistributionPointName;
+
+    new-instance v4, Lorg/bouncycastle/asn1/x509/GeneralNames;
+
+    new-instance v5, Lorg/bouncycastle/asn1/x509/GeneralName;
+
+    const/4 v6, 0x4
+
+    invoke-direct {v5, v6, v0}, Lorg/bouncycastle/asn1/x509/GeneralName;-><init>(ILorg/bouncycastle/asn1/ASN1Encodable;)V
+
+    invoke-direct {v4, v5}, Lorg/bouncycastle/asn1/x509/GeneralNames;-><init>(Lorg/bouncycastle/asn1/x509/GeneralName;)V
+
+    invoke-direct {v3, v15, v4}, Lorg/bouncycastle/asn1/x509/DistributionPointName;-><init>(ILorg/bouncycastle/asn1/ASN1Encodable;)V
+
+    const/4 v4, 0x0
+
+    invoke-direct {v2, v3, v4, v4}, Lorg/bouncycastle/asn1/x509/DistributionPoint;-><init>(Lorg/bouncycastle/asn1/x509/DistributionPointName;Lorg/bouncycastle/asn1/x509/ReasonFlags;Lorg/bouncycastle/asn1/x509/GeneralNames;)V
+
+    invoke-virtual {v1}, Lorg/bouncycastle/jcajce/PKIXExtendedParameters;->clone()Ljava/lang/Object;
+
+    move-result-object v0
+
+    move-object v3, v0
+
+    check-cast v3, Lorg/bouncycastle/jcajce/PKIXExtendedParameters;
+
+    move-object/from16 v1, p0
+
+    move-object/from16 v4, p2
+
+    move-object/from16 v5, p3
+
+    move-object/from16 v6, p4
+
+    move-object/from16 v7, p5
+
+    move-object/from16 v8, p6
+
+    move-object/from16 v11, p7
+
+    move-object/from16 v12, p8
+
+    invoke-static/range {v1 .. v12}, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->checkCRL(Lorg/bouncycastle/jcajce/PKIXCertRevocationCheckerParameters;Lorg/bouncycastle/asn1/x509/DistributionPoint;Lorg/bouncycastle/jcajce/PKIXExtendedParameters;Ljava/util/Date;Ljava/util/Date;Ljava/security/cert/X509Certificate;Ljava/security/cert/X509Certificate;Ljava/security/PublicKey;Lorg/bouncycastle/jce/provider/CertStatus;Lorg/bouncycastle/jce/provider/ReasonsMask;Ljava/util/List;Lorg/bouncycastle/jcajce/util/JcaJceHelper;)V
+
+    const/16 v16, 0x1
+
+    goto :goto_5
+
+    :catch_3
+    move-exception v0
+
+    goto :goto_4
+
+    :catch_4
+    move-exception v0
+
+    move-object v13, v0
+
+    goto :goto_5
+
+    :catch_5
+    move-exception v0
+
+    new-instance v1, Lorg/bouncycastle/jce/provider/AnnotatedException;
+
+    const-string v2, "Issuer from certificate for CRL could not be reencoded."
+
+    invoke-direct {v1, v2, v0}, Lorg/bouncycastle/jce/provider/AnnotatedException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    throw v1
+    :try_end_6
+    .catch Lorg/bouncycastle/jce/provider/AnnotatedException; {:try_start_6 .. :try_end_6} :catch_4
+    .catch Lorg/bouncycastle/jce/provider/RecoverableCertPathValidatorException; {:try_start_6 .. :try_end_6} :catch_3
+
+    :goto_4
+    if-nez v13, :cond_3
+
+    throw v0
+
+    :cond_3
+    new-instance v1, Lorg/bouncycastle/jce/provider/RecoverableCertPathValidatorException;
+
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v0}, Lorg/bouncycastle/jce/provider/RecoverableCertPathValidatorException;->getMessage()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    const-string v3, ". The CRL distribution points of the certificate were tried first and failed: "
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v13}, Lorg/bouncycastle/jce/provider/AnnotatedException;->getMessage()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v0}, Lorg/bouncycastle/jce/provider/RecoverableCertPathValidatorException;->getCertPath()Ljava/security/cert/CertPath;
+
+    move-result-object v3
+
+    invoke-virtual {v0}, Lorg/bouncycastle/jce/provider/RecoverableCertPathValidatorException;->getIndex()I
+
+    move-result v0
+
+    invoke-direct {v1, v2, v13, v3, v0}, Lorg/bouncycastle/jce/provider/RecoverableCertPathValidatorException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;Ljava/security/cert/CertPath;I)V
+
+    throw v1
+
+    :cond_4
+    :goto_5
+    if-nez v16, :cond_6
+
+    instance-of v0, v13, Lorg/bouncycastle/jce/provider/AnnotatedException;
+
+    if-eqz v0, :cond_5
+
+    throw v13
+
+    :cond_5
+    new-instance v0, Lorg/bouncycastle/jce/provider/AnnotatedException;
+
+    const-string v1, "No valid CRL found."
+
+    invoke-direct {v0, v1, v13}, Lorg/bouncycastle/jce/provider/AnnotatedException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    throw v0
+
+    :cond_6
+    invoke-virtual {v9}, Lorg/bouncycastle/jce/provider/CertStatus;->getCertStatus()I
+
+    move-result v0
+
+    if-ne v0, v14, :cond_9
+
+    invoke-virtual {v10}, Lorg/bouncycastle/jce/provider/ReasonsMask;->isAllReasons()Z
+
+    move-result v0
+
+    const/16 v1, 0xc
+
+    if-nez v0, :cond_7
+
+    invoke-virtual {v9}, Lorg/bouncycastle/jce/provider/CertStatus;->getCertStatus()I
+
+    move-result v0
+
+    if-ne v0, v14, :cond_7
+
+    invoke-virtual {v9, v1}, Lorg/bouncycastle/jce/provider/CertStatus;->setCertStatus(I)V
+
+    :cond_7
+    invoke-virtual {v9}, Lorg/bouncycastle/jce/provider/CertStatus;->getCertStatus()I
+
+    move-result v0
+
+    if-eq v0, v1, :cond_8
+
+    return-void
+
+    :cond_8
+    new-instance v0, Lorg/bouncycastle/jce/provider/AnnotatedException;
+
+    const-string v1, "Certificate status could not be determined."
+
+    invoke-direct {v0, v1}, Lorg/bouncycastle/jce/provider/AnnotatedException;-><init>(Ljava/lang/String;)V
+
+    throw v0
+
+    :cond_9
+    new-instance v0, Ljava/text/SimpleDateFormat;
+
+    const-string v1, "yyyy-MM-dd HH:mm:ss Z"
+
+    invoke-direct {v0, v1}, Ljava/text/SimpleDateFormat;-><init>(Ljava/lang/String;)V
+
+    const-string v1, "UTC"
+
+    invoke-static {v1}, Ljava/util/TimeZone;->getTimeZone(Ljava/lang/String;)Ljava/util/TimeZone;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Ljava/text/SimpleDateFormat;->setTimeZone(Ljava/util/TimeZone;)V
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    const-string v2, "Certificate revocation after "
+
+    invoke-direct {v1, v2}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v9}, Lorg/bouncycastle/jce/provider/CertStatus;->getRevocationDate()Ljava/util/Date;
+
+    move-result-object v2
+
+    invoke-virtual {v0, v2}, Ljava/text/SimpleDateFormat;->format(Ljava/util/Date;)Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    invoke-virtual {v1, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v1, ", reason: "
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    sget-object v1, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->crlReasons:[Ljava/lang/String;
+
+    invoke-virtual {v9}, Lorg/bouncycastle/jce/provider/CertStatus;->getCertStatus()I
+
+    move-result v2
+
+    aget-object v1, v1, v2
+
+    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    new-instance v1, Lorg/bouncycastle/jce/provider/AnnotatedException;
+
+    invoke-direct {v1, v0}, Lorg/bouncycastle/jce/provider/AnnotatedException;-><init>(Ljava/lang/String;)V
+
+    throw v1
+
+    :catch_6
+    move-exception v0
+
+    new-instance v1, Lorg/bouncycastle/jce/provider/AnnotatedException;
+
+    const-string v2, "No additional CRL locations could be decoded from CRL distribution point extension."
+
+    invoke-direct {v1, v2, v0}, Lorg/bouncycastle/jce/provider/AnnotatedException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    throw v1
+
+    :catch_7
+    move-exception v0
+
+    new-instance v1, Lorg/bouncycastle/jce/provider/AnnotatedException;
+
+    const-string v2, "CRL distribution point extension could not be read."
+
+    invoke-direct {v1, v2, v0}, Lorg/bouncycastle/jce/provider/AnnotatedException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    throw v1
+.end method
+
+.method private static crlSignerEnter(Ljava/security/cert/X509Certificate;)V
+    .locals 2
+
+    sget-object v0, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->crlSignersInProgress:Ljava/lang/ThreadLocal;
+
+    invoke-virtual {v0}, Ljava/lang/ThreadLocal;->get()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Ljava/util/Set;
+
+    if-nez v1, :cond_0
+
+    new-instance v1, Ljava/util/HashSet;
+
+    invoke-direct {v1}, Ljava/util/HashSet;-><init>()V
+
+    invoke-virtual {v0, v1}, Ljava/lang/ThreadLocal;->set(Ljava/lang/Object;)V
+
+    :cond_0
+    invoke-interface {v1, p0}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
+
+    return-void
+.end method
+
+.method private static crlSignerExit(Ljava/security/cert/X509Certificate;)V
+    .locals 2
+
+    sget-object v0, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->crlSignersInProgress:Ljava/lang/ThreadLocal;
+
+    invoke-virtual {v0}, Ljava/lang/ThreadLocal;->get()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Ljava/util/Set;
+
+    if-eqz v1, :cond_0
+
+    invoke-interface {v1, p0}, Ljava/util/Set;->remove(Ljava/lang/Object;)Z
+
+    invoke-interface {v1}, Ljava/util/Set;->isEmpty()Z
+
+    move-result p0
+
+    if-eqz p0, :cond_0
+
+    invoke-virtual {v0}, Ljava/lang/ThreadLocal;->remove()V
+
+    :cond_0
+    return-void
+.end method
+
+.method private static crlSignerInProgress(Ljava/security/cert/X509Certificate;)Z
+    .locals 1
+
+    sget-object v0, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->crlSignersInProgress:Ljava/lang/ThreadLocal;
+
+    invoke-virtual {v0}, Ljava/lang/ThreadLocal;->get()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/util/Set;
+
+    if-eqz v0, :cond_0
+
+    invoke-interface {v0, p0}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_0
+
+    const/4 p0, 0x1
+
+    return p0
+
+    :cond_0
+    const/4 p0, 0x0
+
+    return p0
+.end method
+
+.method static extractEmailAddressesFromSubjectDN(Lorg/bouncycastle/asn1/x500/X500Name;)[Ljava/lang/String;
+    .locals 8
+
+    const/4 v0, 0x0
+
+    if-nez p0, :cond_0
+
+    new-array p0, v0, [Ljava/lang/String;
+
+    return-object p0
+
+    :cond_0
+    new-instance v1, Ljava/util/ArrayList;
+
+    invoke-direct {v1}, Ljava/util/ArrayList;-><init>()V
+
+    sget-object v2, Lorg/bouncycastle/asn1/x500/style/BCStyle;->EmailAddress:Lorg/bouncycastle/asn1/ASN1ObjectIdentifier;
+
+    invoke-virtual {p0, v2}, Lorg/bouncycastle/asn1/x500/X500Name;->getRDNs(Lorg/bouncycastle/asn1/ASN1ObjectIdentifier;)[Lorg/bouncycastle/asn1/x500/RDN;
+
+    move-result-object p0
+
+    move v2, v0
+
+    :goto_0
+    array-length v3, p0
+
+    if-eq v2, v3, :cond_4
+
+    aget-object v3, p0, v2
+
+    invoke-virtual {v3}, Lorg/bouncycastle/asn1/x500/RDN;->getTypesAndValues()[Lorg/bouncycastle/asn1/x500/AttributeTypeAndValue;
+
+    move-result-object v3
+
+    move v4, v0
+
+    :goto_1
+    array-length v5, v3
+
+    if-eq v4, v5, :cond_3
+
+    aget-object v5, v3, v4
+
+    sget-object v6, Lorg/bouncycastle/asn1/x500/style/BCStyle;->EmailAddress:Lorg/bouncycastle/asn1/ASN1ObjectIdentifier;
+
+    invoke-virtual {v5}, Lorg/bouncycastle/asn1/x500/AttributeTypeAndValue;->getType()Lorg/bouncycastle/asn1/ASN1ObjectIdentifier;
+
+    move-result-object v7
+
+    invoke-virtual {v6, v7}, Lorg/bouncycastle/asn1/ASN1ObjectIdentifier;->equals(Lorg/bouncycastle/asn1/ASN1Primitive;)Z
+
+    move-result v6
+
+    if-nez v6, :cond_1
+
+    goto :goto_2
+
+    :cond_1
+    invoke-virtual {v5}, Lorg/bouncycastle/asn1/x500/AttributeTypeAndValue;->getValue()Lorg/bouncycastle/asn1/ASN1Encodable;
+
+    move-result-object v6
+
+    instance-of v6, v6, Lorg/bouncycastle/asn1/ASN1String;
+
+    if-eqz v6, :cond_2
+
+    invoke-virtual {v5}, Lorg/bouncycastle/asn1/x500/AttributeTypeAndValue;->getValue()Lorg/bouncycastle/asn1/ASN1Encodable;
+
+    move-result-object v5
+
+    check-cast v5, Lorg/bouncycastle/asn1/ASN1String;
+
+    invoke-interface {v5}, Lorg/bouncycastle/asn1/ASN1String;->getString()Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-interface {v1, v5}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    :cond_2
+    :goto_2
+    add-int/lit8 v4, v4, 0x1
+
+    goto :goto_1
+
+    :cond_3
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_0
+
+    :cond_4
+    invoke-interface {v1}, Ljava/util/List;->size()I
+
+    move-result p0
+
+    new-array p0, p0, [Ljava/lang/String;
+
+    invoke-interface {v1, p0}, Ljava/util/List;->toArray([Ljava/lang/Object;)[Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, [Ljava/lang/String;
+
+    return-object p0
+.end method
+
+.method private static getExtensionValue(Ljava/security/cert/X509Extension;Ljava/lang/String;)Lorg/bouncycastle/asn1/ASN1Primitive;
+    .locals 0
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Lorg/bouncycastle/jce/provider/AnnotatedException;
+        }
+    .end annotation
+
+    invoke-static {p0, p1}, Lorg/bouncycastle/jce/provider/CertPathValidatorUtilities;->getExtensionValue(Ljava/security/cert/X509Extension;Ljava/lang/String;)Lorg/bouncycastle/asn1/ASN1Primitive;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method private static getUnsupportedCriticalExtensionMessage(Ljava/util/Set;)Ljava/lang/String;
+    .locals 2
+
+    new-instance v0, Ljava/util/ArrayList;
+
+    invoke-direct {v0, p0}, Ljava/util/ArrayList;-><init>(Ljava/util/Collection;)V
+
+    invoke-static {v0}, Ljava/util/Collections;->sort(Ljava/util/List;)V
+
+    new-instance p0, Ljava/lang/StringBuilder;
+
+    const-string v1, "Certificate has unsupported critical extension: ["
+
+    invoke-direct {p0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-interface {v0}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_1
+
+    :goto_0
+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Ljava/lang/String;
+
+    invoke-virtual {p0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v1
+
+    if-nez v1, :cond_0
+
+    goto :goto_1
+
+    :cond_0
+    const-string v1, ", "
+
+    invoke-virtual {p0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    goto :goto_0
+
+    :cond_1
+    :goto_1
+    const/16 v0, 0x5d
+
+    invoke-virtual {p0, v0}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
+
+    invoke-virtual {p0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method static prepareCertB(Ljava/security/cert/CertPath;I[Ljava/util/List;Lorg/bouncycastle/jcajce/PKIXPolicyNode;I)Lorg/bouncycastle/jcajce/PKIXPolicyNode;
+    .locals 10
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/security/cert/CertPathValidatorException;
+        }
+    .end annotation
+
+    invoke-virtual {p0}, Ljava/security/cert/CertPath;->getCertificates()Ljava/util/List;
+
+    move-result-object v0
+
+    invoke-interface {v0, p1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Ljava/security/cert/X509Certificate;
+
+    invoke-interface {v0}, Ljava/util/List;->size()I
+
+    move-result v0
+
+    sub-int v4, v0, p1
+
+    :try_start_0
+    sget-object v0, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->POLICY_MAPPINGS:Ljava/lang/String;
+
+    invoke-static {v1, v0}, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->getExtensionValue(Ljava/security/cert/X509Extension;Ljava/lang/String;)Lorg/bouncycastle/asn1/ASN1Primitive;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lorg/bouncycastle/asn1/ASN1Sequence;->getInstance(Ljava/lang/Object;)Lorg/bouncycastle/asn1/ASN1Sequence;
+
+    move-result-object v0
+    :try_end_0
+    .catch Lorg/bouncycastle/jce/provider/AnnotatedException; {:try_start_0 .. :try_end_0} :catch_3
+
+    if-eqz v0, :cond_a
+
+    new-instance v2, Ljava/util/HashMap;
+
+    invoke-direct {v2}, Ljava/util/HashMap;-><init>()V
+
+    const/4 v3, 0x0
+
+    move v5, v3
+
+    :goto_0
+    invoke-virtual {v0}, Lorg/bouncycastle/asn1/ASN1Sequence;->size()I
+
+    move-result v6
+
+    if-ge v5, v6, :cond_1
+
+    invoke-virtual {v0, v5}, Lorg/bouncycastle/asn1/ASN1Sequence;->getObjectAt(I)Lorg/bouncycastle/asn1/ASN1Encodable;
+
+    move-result-object v6
+
+    check-cast v6, Lorg/bouncycastle/asn1/ASN1Sequence;
+
+    invoke-virtual {v6, v3}, Lorg/bouncycastle/asn1/ASN1Sequence;->getObjectAt(I)Lorg/bouncycastle/asn1/ASN1Encodable;
+
+    move-result-object v7
+
+    check-cast v7, Lorg/bouncycastle/asn1/ASN1ObjectIdentifier;
+
+    invoke-virtual {v7}, Lorg/bouncycastle/asn1/ASN1ObjectIdentifier;->getId()Ljava/lang/String;
+
+    move-result-object v7
+
+    const/4 v8, 0x1
+
+    invoke-virtual {v6, v8}, Lorg/bouncycastle/asn1/ASN1Sequence;->getObjectAt(I)Lorg/bouncycastle/asn1/ASN1Encodable;
+
+    move-result-object v6
+
+    check-cast v6, Lorg/bouncycastle/asn1/ASN1ObjectIdentifier;
+
+    invoke-virtual {v6}, Lorg/bouncycastle/asn1/ASN1ObjectIdentifier;->getId()Ljava/lang/String;
+
+    move-result-object v6
+
+    invoke-virtual {v2, v7}, Ljava/util/HashMap;->get(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object v8
+
+    check-cast v8, Ljava/util/HashSet;
+
+    if-nez v8, :cond_0
+
+    new-instance v8, Ljava/util/HashSet;
+
+    invoke-direct {v8}, Ljava/util/HashSet;-><init>()V
+
+    invoke-virtual {v2, v7, v8}, Ljava/util/HashMap;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+
+    :cond_0
+    invoke-virtual {v8, v6}, Ljava/util/HashSet;->add(Ljava/lang/Object;)Z
+
+    add-int/lit8 v5, v5, 0x1
+
+    goto :goto_0
+
+    :cond_1
+    invoke-virtual {v2}, Ljava/util/HashMap;->entrySet()Ljava/util/Set;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
+
+    move-result-object v0
+
+    :cond_2
+    :goto_1
+    invoke-interface {v0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_a
+
+    invoke-interface {v0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Ljava/util/Map$Entry;
+
+    invoke-interface {v2}, Ljava/util/Map$Entry;->getKey()Ljava/lang/Object;
+
+    move-result-object v3
+
+    move-object v8, v3
+
+    check-cast v8, Ljava/lang/String;
+
+    invoke-interface {v2}, Ljava/util/Map$Entry;->getValue()Ljava/lang/Object;
+
+    move-result-object v2
+
+    move-object v5, v2
+
+    check-cast v5, Ljava/util/HashSet;
+
+    if-gtz p4, :cond_5
+
+    aget-object v2, p2, v4
+
+    invoke-interface {v2}, Ljava/util/List;->size()I
+
+    move-result v3
+
+    :cond_3
+    :goto_2
+    add-int/lit8 v3, v3, -0x1
+
+    if-ltz v3, :cond_4
+
+    invoke-interface {v2, v3}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v5
+
+    check-cast v5, Lorg/bouncycastle/jcajce/PKIXPolicyNode;
+
+    invoke-virtual {v5}, Lorg/bouncycastle/jcajce/PKIXPolicyNode;->getValidPolicy()Ljava/lang/String;
+
+    move-result-object v6
+
+    invoke-virtual {v6, v8}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v6
+
+    if-eqz v6, :cond_3
+
+    invoke-virtual {v5}, Lorg/bouncycastle/jcajce/PKIXPolicyNode;->getParent()Ljava/security/cert/PolicyNode;
+
+    move-result-object v6
+
+    check-cast v6, Lorg/bouncycastle/jcajce/PKIXPolicyNode;
+
+    invoke-virtual {v6, v5}, Lorg/bouncycastle/jcajce/PKIXPolicyNode;->removeChild(Lorg/bouncycastle/jcajce/PKIXPolicyNode;)V
+
+    invoke-interface {v2, v3}, Ljava/util/List;->remove(I)Ljava/lang/Object;
+
+    goto :goto_2
+
+    :cond_4
+    invoke-static {p3, p2, v4}, Lorg/bouncycastle/jce/provider/CertPathValidatorUtilities;->removeChildlessPolicyNodes(Lorg/bouncycastle/jcajce/PKIXPolicyNode;[Ljava/util/List;I)Lorg/bouncycastle/jcajce/PKIXPolicyNode;
+
+    move-result-object p3
+
+    goto :goto_1
+
+    :cond_5
+    aget-object v2, p2, v4
+
+    invoke-interface {v2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v2
+
+    invoke-static {v2, v8}, Lorg/bouncycastle/jce/provider/CertPathValidatorUtilities;->findValidPolicy(Ljava/util/Iterator;Ljava/lang/String;)Lorg/bouncycastle/jcajce/PKIXPolicyNode;
+
+    move-result-object v2
+
+    if-eqz v2, :cond_6
+
+    invoke-virtual {v2, v5}, Lorg/bouncycastle/jcajce/PKIXPolicyNode;->setExpectedPolicies(Ljava/util/Set;)V
+
+    goto :goto_1
+
+    :cond_6
+    aget-object v2, p2, v4
+
+    invoke-interface {v2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object v2
+
+    const-string v3, "2.5.29.32.0"
+
+    invoke-static {v2, v3}, Lorg/bouncycastle/jce/provider/CertPathValidatorUtilities;->findValidPolicy(Ljava/util/Iterator;Ljava/lang/String;)Lorg/bouncycastle/jcajce/PKIXPolicyNode;
+
+    move-result-object v2
+
+    if-nez v2, :cond_7
+
+    goto :goto_1
+
+    :cond_7
+    :try_start_1
+    sget-object v6, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->CERTIFICATE_POLICIES:Ljava/lang/String;
+
+    invoke-static {v1, v6}, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->getExtensionValue(Ljava/security/cert/X509Extension;Ljava/lang/String;)Lorg/bouncycastle/asn1/ASN1Primitive;
+
+    move-result-object v6
+
+    invoke-static {v6}, Lorg/bouncycastle/asn1/ASN1Sequence;->getInstance(Ljava/lang/Object;)Lorg/bouncycastle/asn1/ASN1Sequence;
+
+    move-result-object v6
+    :try_end_1
+    .catch Lorg/bouncycastle/jce/provider/AnnotatedException; {:try_start_1 .. :try_end_1} :catch_2
+
+    invoke-virtual {v6}, Lorg/bouncycastle/asn1/ASN1Sequence;->getObjects()Ljava/util/Enumeration;
+
+    move-result-object v6
+
+    :cond_8
+    invoke-interface {v6}, Ljava/util/Enumeration;->hasMoreElements()Z
+
+    move-result v7
+
+    if-eqz v7, :cond_9
+
+    :try_start_2
+    invoke-interface {v6}, Ljava/util/Enumeration;->nextElement()Ljava/lang/Object;
+
+    move-result-object v7
+
+    invoke-static {v7}, Lorg/bouncycastle/asn1/x509/PolicyInformation;->getInstance(Ljava/lang/Object;)Lorg/bouncycastle/asn1/x509/PolicyInformation;
+
+    move-result-object v7
+    :try_end_2
+    .catch Ljava/lang/Exception; {:try_start_2 .. :try_end_2} :catch_1
+
+    invoke-virtual {v7}, Lorg/bouncycastle/asn1/x509/PolicyInformation;->getPolicyIdentifier()Lorg/bouncycastle/asn1/ASN1ObjectIdentifier;
+
+    move-result-object v9
+
+    invoke-virtual {v9}, Lorg/bouncycastle/asn1/ASN1ObjectIdentifier;->getId()Ljava/lang/String;
+
+    move-result-object v9
+
+    invoke-virtual {v3, v9}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v9
+
+    if-eqz v9, :cond_8
+
+    :try_start_3
+    invoke-virtual {v7}, Lorg/bouncycastle/asn1/x509/PolicyInformation;->getPolicyQualifiers()Lorg/bouncycastle/asn1/ASN1Sequence;
+
+    move-result-object v6
+
+    invoke-static {v6}, Lorg/bouncycastle/jce/provider/CertPathValidatorUtilities;->getQualifierSet(Lorg/bouncycastle/asn1/ASN1Sequence;)Ljava/util/Set;
+
+    move-result-object v6
+    :try_end_3
+    .catch Ljava/security/cert/CertPathValidatorException; {:try_start_3 .. :try_end_3} :catch_0
+
+    goto :goto_3
+
+    :catch_0
+    move-exception v0
+
+    move-object p2, v0
+
+    new-instance p3, Ljava/security/cert/CertPathValidatorException;
+
+    const-string p4, "Policy qualifier info set could not be decoded."
+
+    invoke-direct {p3, p4, p2, p0, p1}, Ljava/security/cert/CertPathValidatorException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;Ljava/security/cert/CertPath;I)V
+
+    throw p3
+
+    :catch_1
+    move-exception v0
+
+    move-object p2, v0
+
+    new-instance p3, Ljava/security/cert/CertPathValidatorException;
+
+    const-string p4, "Policy information could not be decoded."
+
+    invoke-direct {p3, p4, p2, p0, p1}, Ljava/security/cert/CertPathValidatorException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;Ljava/security/cert/CertPath;I)V
+
+    throw p3
+
+    :cond_9
+    const/4 v6, 0x0
+
+    :goto_3
+    move-object v7, v6
+
+    sget-object v6, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->CERTIFICATE_POLICIES:Ljava/lang/String;
+
+    invoke-static {v1, v6}, Lorg/bouncycastle/jce/provider/CertPathValidatorUtilities;->hasCriticalExtension(Ljava/security/cert/X509Certificate;Ljava/lang/String;)Z
+
+    move-result v9
+
+    invoke-virtual {v2}, Lorg/bouncycastle/jcajce/PKIXPolicyNode;->getParent()Ljava/security/cert/PolicyNode;
+
+    move-result-object v2
+
+    move-object v6, v2
+
+    check-cast v6, Lorg/bouncycastle/jcajce/PKIXPolicyNode;
+
+    invoke-virtual {v6}, Lorg/bouncycastle/jcajce/PKIXPolicyNode;->getValidPolicy()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v3, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_2
+
+    new-instance v2, Lorg/bouncycastle/jcajce/PKIXPolicyNode;
+
+    new-instance v3, Ljava/util/ArrayList;
+
+    invoke-direct {v3}, Ljava/util/ArrayList;-><init>()V
+
+    invoke-direct/range {v2 .. v9}, Lorg/bouncycastle/jcajce/PKIXPolicyNode;-><init>(Ljava/util/List;ILjava/util/Set;Ljava/security/cert/PolicyNode;Ljava/util/Set;Ljava/lang/String;Z)V
+
+    invoke-virtual {v6, v2}, Lorg/bouncycastle/jcajce/PKIXPolicyNode;->addChild(Lorg/bouncycastle/jcajce/PKIXPolicyNode;)V
+
+    aget-object v3, p2, v4
+
+    invoke-interface {v3, v2}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    goto/16 :goto_1
+
+    :catch_2
+    move-exception v0
+
+    move-object p2, v0
+
+    new-instance p3, Ljava/security/cert/CertPathValidatorException;
+
+    const-string p4, "Certificate policies extension could not be decoded."
+
+    invoke-direct {p3, p4, p2, p0, p1}, Ljava/security/cert/CertPathValidatorException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;Ljava/security/cert/CertPath;I)V
+
+    throw p3
+
+    :cond_a
+    return-object p3
+
+    :catch_3
+    move-exception v0
+
+    move-object p2, v0
+
+    new-instance p3, Ljava/security/cert/CertPathValidatorException;
+
+    const-string p4, "Policy mappings extension could not be decoded."
+
+    invoke-direct {p3, p4, p2, p0, p1}, Ljava/security/cert/CertPathValidatorException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;Ljava/security/cert/CertPath;I)V
+
+    throw p3
+.end method
+
+.method protected static prepareNextCertA(Ljava/security/cert/CertPath;I)V
+    .locals 7
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/security/cert/CertPathValidatorException;
+        }
+    .end annotation
+
+    invoke-virtual {p0}, Ljava/security/cert/CertPath;->getCertificates()Ljava/util/List;
+
+    move-result-object v0
+
+    invoke-interface {v0, p1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/security/cert/X509Certificate;
+
+    :try_start_0
+    sget-object v1, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->POLICY_MAPPINGS:Ljava/lang/String;
+
+    invoke-static {v0, v1}, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->getExtensionValue(Ljava/security/cert/X509Extension;Ljava/lang/String;)Lorg/bouncycastle/asn1/ASN1Primitive;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lorg/bouncycastle/asn1/ASN1Sequence;->getInstance(Ljava/lang/Object;)Lorg/bouncycastle/asn1/ASN1Sequence;
+
+    move-result-object v0
+    :try_end_0
+    .catch Lorg/bouncycastle/jce/provider/AnnotatedException; {:try_start_0 .. :try_end_0} :catch_1
+
+    if-eqz v0, :cond_2
+
+    const/4 v1, 0x0
+
+    move v2, v1
+
+    :goto_0
+    invoke-virtual {v0}, Lorg/bouncycastle/asn1/ASN1Sequence;->size()I
+
+    move-result v3
+
+    if-ge v2, v3, :cond_2
+
+    :try_start_1
+    invoke-virtual {v0, v2}, Lorg/bouncycastle/asn1/ASN1Sequence;->getObjectAt(I)Lorg/bouncycastle/asn1/ASN1Encodable;
+
+    move-result-object v3
+
+    invoke-static {v3}, Lorg/bouncycastle/asn1/ASN1Sequence;->getInstance(Ljava/lang/Object;)Lorg/bouncycastle/asn1/ASN1Sequence;
+
+    move-result-object v3
+
+    invoke-virtual {v3, v1}, Lorg/bouncycastle/asn1/ASN1Sequence;->getObjectAt(I)Lorg/bouncycastle/asn1/ASN1Encodable;
+
+    move-result-object v4
+
+    invoke-static {v4}, Lorg/bouncycastle/asn1/ASN1ObjectIdentifier;->getInstance(Ljava/lang/Object;)Lorg/bouncycastle/asn1/ASN1ObjectIdentifier;
+
+    move-result-object v4
+
+    const/4 v5, 0x1
+
+    invoke-virtual {v3, v5}, Lorg/bouncycastle/asn1/ASN1Sequence;->getObjectAt(I)Lorg/bouncycastle/asn1/ASN1Encodable;
+
+    move-result-object v3
+
+    invoke-static {v3}, Lorg/bouncycastle/asn1/ASN1ObjectIdentifier;->getInstance(Ljava/lang/Object;)Lorg/bouncycastle/asn1/ASN1ObjectIdentifier;
+
+    move-result-object v3
+    :try_end_1
+    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_0
+
+    invoke-virtual {v4}, Lorg/bouncycastle/asn1/ASN1ObjectIdentifier;->getId()Ljava/lang/String;
+
+    move-result-object v4
+
+    const-string v5, "2.5.29.32.0"
+
+    invoke-virtual {v5, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v4
+
+    const/4 v6, 0x0
+
+    if-nez v4, :cond_1
+
+    invoke-virtual {v3}, Lorg/bouncycastle/asn1/ASN1ObjectIdentifier;->getId()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v5, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    if-nez v3, :cond_0
+
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_0
+
+    :cond_0
+    new-instance v0, Ljava/security/cert/CertPathValidatorException;
+
+    const-string v1, "SubjectDomainPolicy is anyPolicy"
+
+    invoke-direct {v0, v1, v6, p0, p1}, Ljava/security/cert/CertPathValidatorException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;Ljava/security/cert/CertPath;I)V
+
+    throw v0
+
+    :cond_1
+    new-instance v0, Ljava/security/cert/CertPathValidatorException;
+
+    const-string v1, "IssuerDomainPolicy is anyPolicy"
+
+    invoke-direct {v0, v1, v6, p0, p1}, Ljava/security/cert/CertPathValidatorException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;Ljava/security/cert/CertPath;I)V
+
+    throw v0
+
+    :catch_0
+    move-exception v0
+
+    new-instance v1, Ljava/security/cert/CertPathValidatorException;
+
+    const-string v2, "Policy mappings extension contents could not be decoded."
+
+    invoke-direct {v1, v2, v0, p0, p1}, Ljava/security/cert/CertPathValidatorException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;Ljava/security/cert/CertPath;I)V
+
+    throw v1
+
+    :cond_2
+    return-void
+
+    :catch_1
+    move-exception v0
+
+    new-instance v1, Ljava/security/cert/CertPathValidatorException;
+
+    const-string v2, "Policy mappings extension could not be decoded."
+
+    invoke-direct {v1, v2, v0, p0, p1}, Ljava/security/cert/CertPathValidatorException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;Ljava/security/cert/CertPath;I)V
+
+    throw v1
+.end method
+
+.method protected static prepareNextCertG(Ljava/security/cert/CertPath;ILorg/bouncycastle/jce/provider/PKIXNameConstraintValidator;)V
+    .locals 3
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/security/cert/CertPathValidatorException;
+        }
+    .end annotation
+
+    invoke-virtual {p0}, Ljava/security/cert/CertPath;->getCertificates()Ljava/util/List;
+
+    move-result-object v0
+
+    invoke-interface {v0, p1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/security/cert/X509Certificate;
+
+    :try_start_0
+    sget-object v1, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->NAME_CONSTRAINTS:Ljava/lang/String;
+
+    invoke-static {v0, v1}, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->getExtensionValue(Ljava/security/cert/X509Extension;Ljava/lang/String;)Lorg/bouncycastle/asn1/ASN1Primitive;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lorg/bouncycastle/asn1/ASN1Sequence;->getInstance(Ljava/lang/Object;)Lorg/bouncycastle/asn1/ASN1Sequence;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_0
+
+    invoke-static {v0}, Lorg/bouncycastle/asn1/x509/NameConstraints;->getInstance(Ljava/lang/Object;)Lorg/bouncycastle/asn1/x509/NameConstraints;
+
+    move-result-object v0
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_2
+
+    goto :goto_0
+
+    :cond_0
+    const/4 v0, 0x0
+
+    :goto_0
+    if-nez v0, :cond_1
+
+    goto :goto_3
+
+    :cond_1
+    invoke-virtual {v0}, Lorg/bouncycastle/asn1/x509/NameConstraints;->getPermittedSubtrees()[Lorg/bouncycastle/asn1/x509/GeneralSubtree;
+
+    move-result-object v1
+
+    if-eqz v1, :cond_2
+
+    :try_start_1
+    invoke-virtual {p2, v1}, Lorg/bouncycastle/jce/provider/PKIXNameConstraintValidator;->intersectPermittedSubtree([Lorg/bouncycastle/asn1/x509/GeneralSubtree;)V
+    :try_end_1
+    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_0
+
+    goto :goto_1
+
+    :catch_0
+    move-exception p2
+
+    new-instance v0, Ljava/security/cert/CertPathValidatorException;
+
+    const-string v1, "Permitted subtrees could not be built from name constraints extension."
+
+    invoke-direct {v0, v1, p2, p0, p1}, Ljava/security/cert/CertPathValidatorException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;Ljava/security/cert/CertPath;I)V
+
+    throw v0
+
+    :cond_2
+    :goto_1
+    invoke-virtual {v0}, Lorg/bouncycastle/asn1/x509/NameConstraints;->getExcludedSubtrees()[Lorg/bouncycastle/asn1/x509/GeneralSubtree;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_3
+
+    const/4 v1, 0x0
+
+    :goto_2
+    :try_start_2
+    array-length v2, v0
+
+    if-eq v1, v2, :cond_3
+
+    aget-object v2, v0, v1
+
+    invoke-virtual {p2, v2}, Lorg/bouncycastle/jce/provider/PKIXNameConstraintValidator;->addExcludedSubtree(Lorg/bouncycastle/asn1/x509/GeneralSubtree;)V
+    :try_end_2
+    .catch Ljava/lang/Exception; {:try_start_2 .. :try_end_2} :catch_1
+
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_2
+
+    :catch_1
+    move-exception p2
+
+    new-instance v0, Ljava/security/cert/CertPathValidatorException;
+
+    const-string v1, "Excluded subtrees could not be built from name constraints extension."
+
+    invoke-direct {v0, v1, p2, p0, p1}, Ljava/security/cert/CertPathValidatorException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;Ljava/security/cert/CertPath;I)V
+
+    throw v0
+
+    :cond_3
+    :goto_3
+    return-void
+
+    :catch_2
+    move-exception p2
+
+    new-instance v0, Ljava/security/cert/CertPathValidatorException;
+
+    const-string v1, "Name constraints extension could not be decoded."
+
+    invoke-direct {v0, v1, p2, p0, p1}, Ljava/security/cert/CertPathValidatorException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;Ljava/security/cert/CertPath;I)V
+
+    throw v0
+.end method
+
+.method protected static prepareNextCertH1(Ljava/security/cert/CertPath;II)I
+    .locals 0
+
+    invoke-virtual {p0}, Ljava/security/cert/CertPath;->getCertificates()Ljava/util/List;
+
+    move-result-object p0
+
+    invoke-interface {p0, p1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Ljava/security/cert/X509Certificate;
+
+    invoke-static {p0}, Lorg/bouncycastle/jce/provider/CertPathValidatorUtilities;->isSelfIssued(Ljava/security/cert/X509Certificate;)Z
+
+    move-result p0
+
+    if-nez p0, :cond_0
+
+    if-eqz p2, :cond_0
+
+    add-int/lit8 p2, p2, -0x1
+
+    :cond_0
+    return p2
+.end method
+
+.method protected static prepareNextCertH2(Ljava/security/cert/CertPath;II)I
+    .locals 0
+
+    invoke-virtual {p0}, Ljava/security/cert/CertPath;->getCertificates()Ljava/util/List;
+
+    move-result-object p0
+
+    invoke-interface {p0, p1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Ljava/security/cert/X509Certificate;
+
+    invoke-static {p0}, Lorg/bouncycastle/jce/provider/CertPathValidatorUtilities;->isSelfIssued(Ljava/security/cert/X509Certificate;)Z
+
+    move-result p0
+
+    if-nez p0, :cond_0
+
+    if-eqz p2, :cond_0
+
+    add-int/lit8 p2, p2, -0x1
+
+    :cond_0
+    return p2
+.end method
+
+.method protected static prepareNextCertH3(Ljava/security/cert/CertPath;II)I
+    .locals 0
+
+    invoke-virtual {p0}, Ljava/security/cert/CertPath;->getCertificates()Ljava/util/List;
+
+    move-result-object p0
+
+    invoke-interface {p0, p1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object p0
+
+    check-cast p0, Ljava/security/cert/X509Certificate;
+
+    invoke-static {p0}, Lorg/bouncycastle/jce/provider/CertPathValidatorUtilities;->isSelfIssued(Ljava/security/cert/X509Certificate;)Z
+
+    move-result p0
+
+    if-nez p0, :cond_0
+
+    if-eqz p2, :cond_0
+
+    add-int/lit8 p2, p2, -0x1
+
+    :cond_0
+    return p2
+.end method
+
+.method protected static prepareNextCertI1(Ljava/security/cert/CertPath;II)I
+    .locals 3
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/security/cert/CertPathValidatorException;
+        }
+    .end annotation
+
+    invoke-virtual {p0}, Ljava/security/cert/CertPath;->getCertificates()Ljava/util/List;
+
+    move-result-object v0
+
+    invoke-interface {v0, p1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/security/cert/X509Certificate;
+
+    :try_start_0
+    sget-object v1, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->POLICY_CONSTRAINTS:Ljava/lang/String;
+
+    invoke-static {v0, v1}, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->getExtensionValue(Ljava/security/cert/X509Extension;Ljava/lang/String;)Lorg/bouncycastle/asn1/ASN1Primitive;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lorg/bouncycastle/asn1/ASN1Sequence;->getInstance(Ljava/lang/Object;)Lorg/bouncycastle/asn1/ASN1Sequence;
+
+    move-result-object v0
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_1
+
+    if-eqz v0, :cond_1
+
+    invoke-virtual {v0}, Lorg/bouncycastle/asn1/ASN1Sequence;->getObjects()Ljava/util/Enumeration;
+
+    move-result-object v0
+
+    :cond_0
+    invoke-interface {v0}, Ljava/util/Enumeration;->hasMoreElements()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_1
+
+    :try_start_1
+    invoke-interface {v0}, Ljava/util/Enumeration;->nextElement()Ljava/lang/Object;
+
+    move-result-object v1
+
+    invoke-static {v1}, Lorg/bouncycastle/asn1/ASN1TaggedObject;->getInstance(Ljava/lang/Object;)Lorg/bouncycastle/asn1/ASN1TaggedObject;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Lorg/bouncycastle/asn1/ASN1TaggedObject;->getTagNo()I
+
+    move-result v2
+
+    if-nez v2, :cond_0
+
+    const/4 v0, 0x0
+
+    invoke-static {v1, v0}, Lorg/bouncycastle/asn1/ASN1Integer;->getInstance(Lorg/bouncycastle/asn1/ASN1TaggedObject;Z)Lorg/bouncycastle/asn1/ASN1Integer;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lorg/bouncycastle/asn1/ASN1Integer;->intValueExact()I
+
+    move-result p0
+    :try_end_1
+    .catch Ljava/lang/IllegalArgumentException; {:try_start_1 .. :try_end_1} :catch_0
+
+    if-ge p0, p2, :cond_1
+
+    return p0
+
+    :catch_0
+    move-exception p2
+
+    new-instance v0, Ljava/security/cert/CertPathValidatorException;
+
+    const-string v1, "Policy constraints extension contents cannot be decoded."
+
+    invoke-direct {v0, v1, p2, p0, p1}, Ljava/security/cert/CertPathValidatorException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;Ljava/security/cert/CertPath;I)V
+
+    throw v0
+
+    :cond_1
+    return p2
+
+    :catch_1
+    move-exception p2
+
+    new-instance v0, Ljava/security/cert/CertPathValidatorException;
+
+    const-string v1, "Policy constraints extension cannot be decoded."
+
+    invoke-direct {v0, v1, p2, p0, p1}, Ljava/security/cert/CertPathValidatorException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;Ljava/security/cert/CertPath;I)V
+
+    throw v0
+.end method
+
+.method protected static prepareNextCertI2(Ljava/security/cert/CertPath;II)I
+    .locals 4
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/security/cert/CertPathValidatorException;
+        }
+    .end annotation
+
+    invoke-virtual {p0}, Ljava/security/cert/CertPath;->getCertificates()Ljava/util/List;
+
+    move-result-object v0
+
+    invoke-interface {v0, p1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/security/cert/X509Certificate;
+
+    :try_start_0
+    sget-object v1, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->POLICY_CONSTRAINTS:Ljava/lang/String;
+
+    invoke-static {v0, v1}, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->getExtensionValue(Ljava/security/cert/X509Extension;Ljava/lang/String;)Lorg/bouncycastle/asn1/ASN1Primitive;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lorg/bouncycastle/asn1/ASN1Sequence;->getInstance(Ljava/lang/Object;)Lorg/bouncycastle/asn1/ASN1Sequence;
+
+    move-result-object v0
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_1
+
+    if-eqz v0, :cond_1
+
+    invoke-virtual {v0}, Lorg/bouncycastle/asn1/ASN1Sequence;->getObjects()Ljava/util/Enumeration;
+
+    move-result-object v0
+
+    :cond_0
+    invoke-interface {v0}, Ljava/util/Enumeration;->hasMoreElements()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_1
+
+    :try_start_1
+    invoke-interface {v0}, Ljava/util/Enumeration;->nextElement()Ljava/lang/Object;
+
+    move-result-object v1
+
+    invoke-static {v1}, Lorg/bouncycastle/asn1/ASN1TaggedObject;->getInstance(Ljava/lang/Object;)Lorg/bouncycastle/asn1/ASN1TaggedObject;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Lorg/bouncycastle/asn1/ASN1TaggedObject;->getTagNo()I
+
+    move-result v2
+
+    const/4 v3, 0x1
+
+    if-ne v2, v3, :cond_0
+
+    const/4 v0, 0x0
+
+    invoke-static {v1, v0}, Lorg/bouncycastle/asn1/ASN1Integer;->getInstance(Lorg/bouncycastle/asn1/ASN1TaggedObject;Z)Lorg/bouncycastle/asn1/ASN1Integer;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lorg/bouncycastle/asn1/ASN1Integer;->intValueExact()I
+
+    move-result p0
+    :try_end_1
+    .catch Ljava/lang/IllegalArgumentException; {:try_start_1 .. :try_end_1} :catch_0
+
+    if-ge p0, p2, :cond_1
+
+    return p0
+
+    :catch_0
+    move-exception p2
+
+    new-instance v0, Ljava/security/cert/CertPathValidatorException;
+
+    const-string v1, "Policy constraints extension contents cannot be decoded."
+
+    invoke-direct {v0, v1, p2, p0, p1}, Ljava/security/cert/CertPathValidatorException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;Ljava/security/cert/CertPath;I)V
+
+    throw v0
+
+    :cond_1
+    return p2
+
+    :catch_1
+    move-exception p2
+
+    new-instance v0, Ljava/security/cert/CertPathValidatorException;
+
+    const-string v1, "Policy constraints extension cannot be decoded."
+
+    invoke-direct {v0, v1, p2, p0, p1}, Ljava/security/cert/CertPathValidatorException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;Ljava/security/cert/CertPath;I)V
+
+    throw v0
+.end method
+
+.method protected static prepareNextCertJ(Ljava/security/cert/CertPath;II)I
+    .locals 2
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/security/cert/CertPathValidatorException;
+        }
+    .end annotation
+
+    invoke-virtual {p0}, Ljava/security/cert/CertPath;->getCertificates()Ljava/util/List;
+
+    move-result-object v0
+
+    invoke-interface {v0, p1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/security/cert/X509Certificate;
+
+    :try_start_0
+    sget-object v1, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->INHIBIT_ANY_POLICY:Ljava/lang/String;
+
+    invoke-static {v0, v1}, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->getExtensionValue(Ljava/security/cert/X509Extension;Ljava/lang/String;)Lorg/bouncycastle/asn1/ASN1Primitive;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lorg/bouncycastle/asn1/ASN1Integer;->getInstance(Ljava/lang/Object;)Lorg/bouncycastle/asn1/ASN1Integer;
+
+    move-result-object p0
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+
+    if-eqz p0, :cond_0
+
+    invoke-virtual {p0}, Lorg/bouncycastle/asn1/ASN1Integer;->intValueExact()I
+
+    move-result p0
+
+    if-ge p0, p2, :cond_0
+
+    return p0
+
+    :cond_0
+    return p2
+
+    :catch_0
+    move-exception p2
+
+    new-instance v0, Ljava/security/cert/CertPathValidatorException;
+
+    const-string v1, "Inhibit any-policy extension cannot be decoded."
+
+    invoke-direct {v0, v1, p2, p0, p1}, Ljava/security/cert/CertPathValidatorException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;Ljava/security/cert/CertPath;I)V
+
+    throw v0
+.end method
+
+.method protected static prepareNextCertK(Ljava/security/cert/CertPath;I)V
+    .locals 3
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/security/cert/CertPathValidatorException;
+        }
+    .end annotation
+
+    invoke-virtual {p0}, Ljava/security/cert/CertPath;->getCertificates()Ljava/util/List;
+
+    move-result-object v0
+
+    invoke-interface {v0, p1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/security/cert/X509Certificate;
+
+    :try_start_0
+    sget-object v1, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->BASIC_CONSTRAINTS:Ljava/lang/String;
+
+    invoke-static {v0, v1}, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->getExtensionValue(Ljava/security/cert/X509Extension;Ljava/lang/String;)Lorg/bouncycastle/asn1/ASN1Primitive;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lorg/bouncycastle/asn1/x509/BasicConstraints;->getInstance(Ljava/lang/Object;)Lorg/bouncycastle/asn1/x509/BasicConstraints;
+
+    move-result-object v0
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+
+    const/4 v1, 0x0
+
+    if-eqz v0, :cond_1
+
+    invoke-virtual {v0}, Lorg/bouncycastle/asn1/x509/BasicConstraints;->isCA()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    return-void
+
+    :cond_0
+    new-instance v0, Ljava/security/cert/CertPathValidatorException;
+
+    const-string v2, "Not a CA certificate"
+
+    invoke-direct {v0, v2, v1, p0, p1}, Ljava/security/cert/CertPathValidatorException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;Ljava/security/cert/CertPath;I)V
+
+    throw v0
+
+    :cond_1
+    new-instance v0, Ljava/security/cert/CertPathValidatorException;
+
+    const-string v2, "Intermediate certificate lacks BasicConstraints"
+
+    invoke-direct {v0, v2, v1, p0, p1}, Ljava/security/cert/CertPathValidatorException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;Ljava/security/cert/CertPath;I)V
+
+    throw v0
+
+    :catch_0
+    move-exception v0
+
+    new-instance v1, Ljava/security/cert/CertPathValidatorException;
+
+    const-string v2, "Basic constraints extension cannot be decoded."
+
+    invoke-direct {v1, v2, v0, p0, p1}, Ljava/security/cert/CertPathValidatorException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;Ljava/security/cert/CertPath;I)V
+
+    throw v1
+.end method
+
+.method protected static prepareNextCertL(Ljava/security/cert/CertPath;II)I
+    .locals 2
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/security/cert/CertPathValidatorException;
+        }
+    .end annotation
+
+    invoke-virtual {p0}, Ljava/security/cert/CertPath;->getCertificates()Ljava/util/List;
+
+    move-result-object v0
+
+    invoke-interface {v0, p1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/security/cert/X509Certificate;
+
+    invoke-static {v0}, Lorg/bouncycastle/jce/provider/CertPathValidatorUtilities;->isSelfIssued(Ljava/security/cert/X509Certificate;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_1
+
+    if-lez p2, :cond_0
+
+    add-int/lit8 p2, p2, -0x1
+
+    return p2
+
+    :cond_0
+    new-instance p2, Ljava/security/cert/CertPathValidatorException;
+
+    const-string v0, "Max path length not greater than zero"
+
+    const/4 v1, 0x0
+
+    invoke-direct {p2, v0, v1, p0, p1}, Ljava/security/cert/CertPathValidatorException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;Ljava/security/cert/CertPath;I)V
+
+    throw p2
+
+    :cond_1
+    return p2
+.end method
+
+.method static prepareNextCertM(Ljava/security/cert/CertPath;II)I
+    .locals 2
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/security/cert/CertPathValidatorException;
+        }
+    .end annotation
+
+    invoke-virtual {p0}, Ljava/security/cert/CertPath;->getCertificates()Ljava/util/List;
+
+    move-result-object v0
+
+    invoke-interface {v0, p1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/security/cert/X509Certificate;
+
+    :try_start_0
+    sget-object v1, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->BASIC_CONSTRAINTS:Ljava/lang/String;
+
+    invoke-static {v0, v1}, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->getExtensionValue(Ljava/security/cert/X509Extension;Ljava/lang/String;)Lorg/bouncycastle/asn1/ASN1Primitive;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lorg/bouncycastle/asn1/x509/BasicConstraints;->getInstance(Ljava/lang/Object;)Lorg/bouncycastle/asn1/x509/BasicConstraints;
+
+    move-result-object p0
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+
+    if-eqz p0, :cond_0
+
+    invoke-virtual {p0}, Lorg/bouncycastle/asn1/x509/BasicConstraints;->isCA()Z
+
+    move-result p1
+
+    if-eqz p1, :cond_0
+
+    invoke-virtual {p0}, Lorg/bouncycastle/asn1/x509/BasicConstraints;->getPathLenConstraintInteger()Lorg/bouncycastle/asn1/ASN1Integer;
+
+    move-result-object p0
+
+    if-eqz p0, :cond_0
+
+    invoke-virtual {p0}, Lorg/bouncycastle/asn1/ASN1Integer;->intPositiveValueExact()I
+
+    move-result p0
+
+    invoke-static {p2, p0}, Ljava/lang/Math;->min(II)I
+
+    move-result p0
+
+    return p0
+
+    :cond_0
+    return p2
+
+    :catch_0
+    move-exception p2
+
+    new-instance v0, Ljava/security/cert/CertPathValidatorException;
+
+    const-string v1, "Basic constraints extension cannot be decoded."
+
+    invoke-direct {v0, v1, p2, p0, p1}, Ljava/security/cert/CertPathValidatorException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;Ljava/security/cert/CertPath;I)V
+
+    throw v0
+.end method
+
+.method protected static prepareNextCertN(Ljava/security/cert/CertPath;I)V
+    .locals 3
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/security/cert/CertPathValidatorException;
+        }
+    .end annotation
+
+    invoke-virtual {p0}, Ljava/security/cert/CertPath;->getCertificates()Ljava/util/List;
+
+    move-result-object v0
+
+    invoke-interface {v0, p1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/security/cert/X509Certificate;
+
+    invoke-virtual {v0}, Ljava/security/cert/X509Certificate;->getKeyUsage()[Z
+
+    move-result-object v0
+
+    if-eqz v0, :cond_1
+
+    array-length v1, v0
+
+    const/4 v2, 0x5
+
+    if-le v1, v2, :cond_0
+
+    aget-boolean v0, v0, v2
+
+    if-eqz v0, :cond_0
+
+    goto :goto_0
+
+    :cond_0
+    new-instance v0, Ljava/security/cert/CertPathValidatorException;
+
+    const-string v1, "Issuer certificate keyusage extension is critical and does not permit key signing."
+
+    const/4 v2, 0x0
+
+    invoke-direct {v0, v1, v2, p0, p1}, Ljava/security/cert/CertPathValidatorException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;Ljava/security/cert/CertPath;I)V
+
+    throw v0
+
+    :cond_1
+    :goto_0
+    return-void
+.end method
+
+.method protected static prepareNextCertO(Ljava/security/cert/CertPath;ILjava/util/Set;Ljava/util/List;)V
+    .locals 2
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/security/cert/CertPathValidatorException;
+        }
+    .end annotation
+
+    invoke-virtual {p0}, Ljava/security/cert/CertPath;->getCertificates()Ljava/util/List;
+
+    move-result-object v0
+
+    invoke-interface {v0, p1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/security/cert/X509Certificate;
+
+    invoke-interface {p3}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object p3
+
+    :goto_0
+    invoke-interface {p3}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_0
+
+    :try_start_0
+    invoke-interface {p3}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Ljava/security/cert/PKIXCertPathChecker;
+
+    invoke-virtual {v1, v0, p2}, Ljava/security/cert/PKIXCertPathChecker;->check(Ljava/security/cert/Certificate;Ljava/util/Collection;)V
+    :try_end_0
+    .catch Ljava/security/cert/CertPathValidatorException; {:try_start_0 .. :try_end_0} :catch_0
+
+    goto :goto_0
+
+    :catch_0
+    move-exception p2
+
+    new-instance p3, Ljava/security/cert/CertPathValidatorException;
+
+    invoke-virtual {p2}, Ljava/security/cert/CertPathValidatorException;->getMessage()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {p2}, Ljava/security/cert/CertPathValidatorException;->getCause()Ljava/lang/Throwable;
+
+    move-result-object p2
+
+    invoke-direct {p3, v0, p2, p0, p1}, Ljava/security/cert/CertPathValidatorException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;Ljava/security/cert/CertPath;I)V
+
+    throw p3
+
+    :cond_0
+    invoke-interface {p2}, Ljava/util/Set;->isEmpty()Z
+
+    move-result p3
+
+    if-eqz p3, :cond_1
+
+    return-void
+
+    :cond_1
+    new-instance p3, Ljava/security/cert/CertPathValidatorException;
+
+    invoke-static {p2}, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->getUnsupportedCriticalExtensionMessage(Ljava/util/Set;)Ljava/lang/String;
+
+    move-result-object p2
+
+    const/4 v0, 0x0
+
+    invoke-direct {p3, p2, v0, p0, p1}, Ljava/security/cert/CertPathValidatorException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;Ljava/security/cert/CertPath;I)V
+
+    throw p3
+.end method
+
+.method protected static processCRLB1(Lorg/bouncycastle/asn1/x509/DistributionPoint;Ljava/lang/Object;Ljava/security/cert/X509CRL;)V
+    .locals 3
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Lorg/bouncycastle/jce/provider/AnnotatedException;
+        }
+    .end annotation
+
+    sget-object v0, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->ISSUING_DISTRIBUTION_POINT:Ljava/lang/String;
+
+    invoke-static {p2, v0}, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->getExtensionValue(Ljava/security/cert/X509Extension;Ljava/lang/String;)Lorg/bouncycastle/asn1/ASN1Primitive;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_0
+
+    invoke-static {v0}, Lorg/bouncycastle/asn1/x509/IssuingDistributionPoint;->getInstance(Ljava/lang/Object;)Lorg/bouncycastle/asn1/x509/IssuingDistributionPoint;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Lorg/bouncycastle/asn1/x509/IssuingDistributionPoint;->isIndirectCRL()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    const/4 v0, 0x1
+
+    goto :goto_0
+
+    :cond_0
+    const/4 v0, 0x0
+
+    :goto_0
+    :try_start_0
+    invoke-static {p2}, Lorg/bouncycastle/jce/provider/PrincipalUtils;->getIssuerPrincipal(Ljava/security/cert/X509CRL;)Lorg/bouncycastle/asn1/x500/X500Name;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Lorg/bouncycastle/asn1/x500/X500Name;->getEncoded()[B
+
+    move-result-object v1
+    :try_end_0
+    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_1
+
+    invoke-virtual {p0}, Lorg/bouncycastle/asn1/x509/DistributionPoint;->getCRLIssuer()Lorg/bouncycastle/asn1/x509/GeneralNames;
+
+    move-result-object v2
+
+    if-eqz v2, :cond_1
+
+    :try_start_1
+    invoke-static {p0, v1, v0}, Lorg/bouncycastle/asn1/x509/PKIXCRLValidator;->checkCRLIssuer(Lorg/bouncycastle/asn1/x509/DistributionPoint;[BZ)V
+    :try_end_1
+    .catch Lorg/bouncycastle/asn1/x509/CRLValidatorException; {:try_start_1 .. :try_end_1} :catch_0
+
+    return-void
+
+    :catch_0
+    move-exception p0
+
+    new-instance p1, Lorg/bouncycastle/jce/provider/AnnotatedException;
+
+    invoke-virtual {p0}, Lorg/bouncycastle/asn1/x509/CRLValidatorException;->getMessage()Ljava/lang/String;
+
+    move-result-object p2
+
+    invoke-direct {p1, p2, p0}, Lorg/bouncycastle/jce/provider/AnnotatedException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    throw p1
+
+    :cond_1
+    invoke-static {p2}, Lorg/bouncycastle/jce/provider/PrincipalUtils;->getIssuerPrincipal(Ljava/security/cert/X509CRL;)Lorg/bouncycastle/asn1/x500/X500Name;
+
+    move-result-object p0
+
+    invoke-static {p1}, Lorg/bouncycastle/jce/provider/PrincipalUtils;->getEncodedIssuerPrincipal(Ljava/lang/Object;)Lorg/bouncycastle/asn1/x500/X500Name;
+
+    move-result-object p1
+
+    invoke-virtual {p0, p1}, Lorg/bouncycastle/asn1/x500/X500Name;->equals(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_2
+
+    return-void
+
+    :cond_2
+    new-instance p0, Lorg/bouncycastle/jce/provider/AnnotatedException;
+
+    const-string p1, "Cannot find matching CRL issuer for certificate."
+
+    invoke-direct {p0, p1}, Lorg/bouncycastle/jce/provider/AnnotatedException;-><init>(Ljava/lang/String;)V
+
+    throw p0
+
+    :catch_1
+    move-exception p0
+
+    new-instance p1, Lorg/bouncycastle/jce/provider/AnnotatedException;
+
+    new-instance p2, Ljava/lang/StringBuilder;
+
+    const-string v0, "Exception encoding CRL issuer: "
+
+    invoke-direct {p2, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {p0}, Ljava/io/IOException;->getMessage()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {p2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object p2
+
+    invoke-virtual {p2}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object p2
+
+    invoke-direct {p1, p2, p0}, Lorg/bouncycastle/jce/provider/AnnotatedException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    throw p1
+.end method
+
+.method protected static processCRLB2(Lorg/bouncycastle/asn1/x509/DistributionPoint;Ljava/lang/Object;Ljava/security/cert/X509CRL;)V
+    .locals 3
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Lorg/bouncycastle/jce/provider/AnnotatedException;
+        }
+    .end annotation
+
+    :try_start_0
+    sget-object v0, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->ISSUING_DISTRIBUTION_POINT:Ljava/lang/String;
+
+    invoke-static {p2, v0}, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->getExtensionValue(Ljava/security/cert/X509Extension;Ljava/lang/String;)Lorg/bouncycastle/asn1/ASN1Primitive;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lorg/bouncycastle/asn1/x509/IssuingDistributionPoint;->getInstance(Ljava/lang/Object;)Lorg/bouncycastle/asn1/x509/IssuingDistributionPoint;
+
+    move-result-object v0
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_5
+
+    if-nez v0, :cond_0
+
+    return-void
+
+    :cond_0
+    invoke-static {v0}, Lorg/bouncycastle/asn1/x509/PKIXCRLValidator;->requiresCRLIssuer(Lorg/bouncycastle/asn1/x509/IssuingDistributionPoint;)Z
+
+    move-result v1
+
+    const/4 v2, 0x0
+
+    if-eqz v1, :cond_1
+
+    :try_start_1
+    invoke-static {p2}, Lorg/bouncycastle/jce/provider/PrincipalUtils;->getIssuerPrincipal(Ljava/security/cert/X509CRL;)Lorg/bouncycastle/asn1/x500/X500Name;
+
+    move-result-object p2
+    :try_end_1
+    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_0
+
+    goto :goto_0
+
+    :catch_0
+    move-exception p0
+
+    new-instance p1, Lorg/bouncycastle/jce/provider/AnnotatedException;
+
+    const-string p2, "Could not read CRL issuer."
+
+    invoke-direct {p1, p2, p0}, Lorg/bouncycastle/jce/provider/AnnotatedException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    throw p1
+
+    :cond_1
+    move-object p2, v2
+
+    :goto_0
+    invoke-static {v0, p0}, Lorg/bouncycastle/asn1/x509/PKIXCRLValidator;->requiresCertificateIssuer(Lorg/bouncycastle/asn1/x509/IssuingDistributionPoint;Lorg/bouncycastle/asn1/x509/DistributionPoint;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_2
+
+    :try_start_2
+    invoke-static {p1}, Lorg/bouncycastle/jce/provider/PrincipalUtils;->getEncodedIssuerPrincipal(Ljava/lang/Object;)Lorg/bouncycastle/asn1/x500/X500Name;
+
+    move-result-object v2
+    :try_end_2
+    .catch Ljava/lang/Exception; {:try_start_2 .. :try_end_2} :catch_1
+
+    goto :goto_1
+
+    :catch_1
+    move-exception p0
+
+    new-instance p1, Lorg/bouncycastle/jce/provider/AnnotatedException;
+
+    const-string p2, "Could not read certificate issuer."
+
+    invoke-direct {p1, p2, p0}, Lorg/bouncycastle/jce/provider/AnnotatedException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    throw p1
+
+    :cond_2
+    :goto_1
+    :try_start_3
+    invoke-static {v0, p0, p2, v2}, Lorg/bouncycastle/asn1/x509/PKIXCRLValidator;->checkDistributionPointName(Lorg/bouncycastle/asn1/x509/IssuingDistributionPoint;Lorg/bouncycastle/asn1/x509/DistributionPoint;Lorg/bouncycastle/asn1/x500/X500Name;Lorg/bouncycastle/asn1/x500/X500Name;)V
+    :try_end_3
+    .catch Lorg/bouncycastle/asn1/x509/CRLValidatorException; {:try_start_3 .. :try_end_3} :catch_4
+
+    :try_start_4
+    move-object p0, p1
+
+    check-cast p0, Ljava/security/cert/X509Extension;
+
+    sget-object p2, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->BASIC_CONSTRAINTS:Ljava/lang/String;
+
+    invoke-static {p0, p2}, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->getExtensionValue(Ljava/security/cert/X509Extension;Ljava/lang/String;)Lorg/bouncycastle/asn1/ASN1Primitive;
+
+    move-result-object p0
+
+    invoke-static {p0}, Lorg/bouncycastle/asn1/x509/BasicConstraints;->getInstance(Ljava/lang/Object;)Lorg/bouncycastle/asn1/x509/BasicConstraints;
+
+    move-result-object p0
+    :try_end_4
+    .catch Ljava/lang/Exception; {:try_start_4 .. :try_end_4} :catch_3
+
+    :try_start_5
+    instance-of p1, p1, Ljava/security/cert/X509Certificate;
+
+    invoke-static {v0, p0, p1}, Lorg/bouncycastle/asn1/x509/PKIXCRLValidator;->checkOnlyContains(Lorg/bouncycastle/asn1/x509/IssuingDistributionPoint;Lorg/bouncycastle/asn1/x509/BasicConstraints;Z)V
+    :try_end_5
+    .catch Lorg/bouncycastle/asn1/x509/CRLValidatorException; {:try_start_5 .. :try_end_5} :catch_2
+
+    return-void
+
+    :catch_2
+    move-exception p0
+
+    new-instance p1, Lorg/bouncycastle/jce/provider/AnnotatedException;
+
+    invoke-virtual {p0}, Lorg/bouncycastle/asn1/x509/CRLValidatorException;->getMessage()Ljava/lang/String;
+
+    move-result-object p2
+
+    invoke-direct {p1, p2, p0}, Lorg/bouncycastle/jce/provider/AnnotatedException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    throw p1
+
+    :catch_3
+    move-exception p0
+
+    new-instance p1, Lorg/bouncycastle/jce/provider/AnnotatedException;
+
+    const-string p2, "Basic constraints extension could not be decoded."
+
+    invoke-direct {p1, p2, p0}, Lorg/bouncycastle/jce/provider/AnnotatedException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    throw p1
+
+    :catch_4
+    move-exception p0
+
+    new-instance p1, Lorg/bouncycastle/jce/provider/AnnotatedException;
+
+    invoke-virtual {p0}, Lorg/bouncycastle/asn1/x509/CRLValidatorException;->getMessage()Ljava/lang/String;
+
+    move-result-object p2
+
+    invoke-direct {p1, p2, p0}, Lorg/bouncycastle/jce/provider/AnnotatedException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    throw p1
+
+    :catch_5
+    move-exception p0
+
+    new-instance p1, Lorg/bouncycastle/jce/provider/AnnotatedException;
+
+    const-string p2, "Issuing distribution point extension could not be decoded."
+
+    invoke-direct {p1, p2, p0}, Lorg/bouncycastle/jce/provider/AnnotatedException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    throw p1
+.end method
+
+.method static processCRLC(Ljava/security/cert/X509CRL;Ljava/security/cert/X509CRL;)V
+    .locals 4
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Lorg/bouncycastle/jce/provider/AnnotatedException;
+        }
+    .end annotation
+
+    :try_start_0
+    sget-object v0, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->ISSUING_DISTRIBUTION_POINT:Ljava/lang/String;
+
+    invoke-static {p1, v0}, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->getExtensionValue(Ljava/security/cert/X509Extension;Ljava/lang/String;)Lorg/bouncycastle/asn1/ASN1Primitive;
+
+    move-result-object v1
+
+    invoke-static {v1}, Lorg/bouncycastle/asn1/x509/IssuingDistributionPoint;->getInstance(Ljava/lang/Object;)Lorg/bouncycastle/asn1/x509/IssuingDistributionPoint;
+
+    move-result-object v1
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_5
+
+    invoke-static {p0}, Lorg/bouncycastle/jce/provider/PrincipalUtils;->getIssuerPrincipal(Ljava/security/cert/X509CRL;)Lorg/bouncycastle/asn1/x500/X500Name;
+
+    move-result-object v2
+
+    invoke-static {p1}, Lorg/bouncycastle/jce/provider/PrincipalUtils;->getIssuerPrincipal(Ljava/security/cert/X509CRL;)Lorg/bouncycastle/asn1/x500/X500Name;
+
+    move-result-object v3
+
+    invoke-virtual {v2, v3}, Lorg/bouncycastle/asn1/x500/X500Name;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_0
+
+    :try_start_1
+    invoke-static {p0, v0}, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->getExtensionValue(Ljava/security/cert/X509Extension;Ljava/lang/String;)Lorg/bouncycastle/asn1/ASN1Primitive;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lorg/bouncycastle/asn1/x509/IssuingDistributionPoint;->getInstance(Ljava/lang/Object;)Lorg/bouncycastle/asn1/x509/IssuingDistributionPoint;
+
+    move-result-object v0
+    :try_end_1
+    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_4
+
+    :try_start_2
+    invoke-static {v1, v0}, Lorg/bouncycastle/asn1/x509/PKIXCRLValidator;->checkDeltaIssuingDistributionPoint(Lorg/bouncycastle/asn1/x509/IssuingDistributionPoint;Lorg/bouncycastle/asn1/x509/IssuingDistributionPoint;)V
+    :try_end_2
+    .catch Lorg/bouncycastle/asn1/x509/CRLValidatorException; {:try_start_2 .. :try_end_2} :catch_3
+
+    :try_start_3
+    sget-object v0, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->AUTHORITY_KEY_IDENTIFIER:Ljava/lang/String;
+
+    invoke-static {p1, v0}, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->getExtensionValue(Ljava/security/cert/X509Extension;Ljava/lang/String;)Lorg/bouncycastle/asn1/ASN1Primitive;
+
+    move-result-object p1
+    :try_end_3
+    .catch Lorg/bouncycastle/jce/provider/AnnotatedException; {:try_start_3 .. :try_end_3} :catch_2
+
+    :try_start_4
+    invoke-static {p0, v0}, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->getExtensionValue(Ljava/security/cert/X509Extension;Ljava/lang/String;)Lorg/bouncycastle/asn1/ASN1Primitive;
+
+    move-result-object p0
+    :try_end_4
+    .catch Lorg/bouncycastle/jce/provider/AnnotatedException; {:try_start_4 .. :try_end_4} :catch_1
+
+    :try_start_5
+    invoke-static {p1, p0}, Lorg/bouncycastle/asn1/x509/PKIXCRLValidator;->checkDeltaAuthorityKeyIdentifiers(Lorg/bouncycastle/asn1/ASN1Primitive;Lorg/bouncycastle/asn1/ASN1Primitive;)V
+    :try_end_5
+    .catch Lorg/bouncycastle/asn1/x509/CRLValidatorException; {:try_start_5 .. :try_end_5} :catch_0
+
+    return-void
+
+    :catch_0
+    move-exception p0
+
+    new-instance p1, Lorg/bouncycastle/jce/provider/AnnotatedException;
+
+    invoke-virtual {p0}, Lorg/bouncycastle/asn1/x509/CRLValidatorException;->getMessage()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-direct {p1, v0, p0}, Lorg/bouncycastle/jce/provider/AnnotatedException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    throw p1
+
+    :catch_1
+    move-exception p0
+
+    new-instance p1, Lorg/bouncycastle/jce/provider/AnnotatedException;
+
+    const-string v0, "Authority key identifier extension could not be extracted from delta CRL."
+
+    invoke-direct {p1, v0, p0}, Lorg/bouncycastle/jce/provider/AnnotatedException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    throw p1
+
+    :catch_2
+    move-exception p0
+
+    new-instance p1, Lorg/bouncycastle/jce/provider/AnnotatedException;
+
+    const-string v0, "Authority key identifier extension could not be extracted from complete CRL."
+
+    invoke-direct {p1, v0, p0}, Lorg/bouncycastle/jce/provider/AnnotatedException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    throw p1
+
+    :catch_3
+    move-exception p0
+
+    new-instance p1, Lorg/bouncycastle/jce/provider/AnnotatedException;
+
+    invoke-virtual {p0}, Lorg/bouncycastle/asn1/x509/CRLValidatorException;->getMessage()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-direct {p1, v0, p0}, Lorg/bouncycastle/jce/provider/AnnotatedException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    throw p1
+
+    :catch_4
+    move-exception p0
+
+    new-instance p1, Lorg/bouncycastle/jce/provider/AnnotatedException;
+
+    const-string v0, "Issuing distribution point extension from delta CRL could not be decoded."
+
+    invoke-direct {p1, v0, p0}, Lorg/bouncycastle/jce/provider/AnnotatedException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    throw p1
+
+    :cond_0
+    new-instance p0, Lorg/bouncycastle/jce/provider/AnnotatedException;
+
+    const-string p1, "Complete CRL issuer does not match delta CRL issuer."
+
+    invoke-direct {p0, p1}, Lorg/bouncycastle/jce/provider/AnnotatedException;-><init>(Ljava/lang/String;)V
+
+    throw p0
+
+    :catch_5
+    move-exception p0
+
+    new-instance p1, Lorg/bouncycastle/jce/provider/AnnotatedException;
+
+    const-string v0, "Issuing distribution point extension could not be decoded."
+
+    invoke-direct {p1, v0, p0}, Lorg/bouncycastle/jce/provider/AnnotatedException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    throw p1
+.end method
+
+.method protected static processCRLD(Ljava/security/cert/X509CRL;Lorg/bouncycastle/asn1/x509/DistributionPoint;)Lorg/bouncycastle/jce/provider/ReasonsMask;
+    .locals 1
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Lorg/bouncycastle/jce/provider/AnnotatedException;
+        }
+    .end annotation
+
+    :try_start_0
+    sget-object v0, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->ISSUING_DISTRIBUTION_POINT:Ljava/lang/String;
+
+    invoke-static {p0, v0}, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->getExtensionValue(Ljava/security/cert/X509Extension;Ljava/lang/String;)Lorg/bouncycastle/asn1/ASN1Primitive;
+
+    move-result-object p0
+
+    invoke-static {p0}, Lorg/bouncycastle/asn1/x509/IssuingDistributionPoint;->getInstance(Ljava/lang/Object;)Lorg/bouncycastle/asn1/x509/IssuingDistributionPoint;
+
+    move-result-object p0
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+
+    new-instance v0, Lorg/bouncycastle/jce/provider/ReasonsMask;
+
+    invoke-static {p0, p1}, Lorg/bouncycastle/asn1/x509/PKIXCRLValidator;->intersectReasons(Lorg/bouncycastle/asn1/x509/IssuingDistributionPoint;Lorg/bouncycastle/asn1/x509/DistributionPoint;)I
+
+    move-result p0
+
+    invoke-direct {v0, p0}, Lorg/bouncycastle/jce/provider/ReasonsMask;-><init>(I)V
+
+    return-object v0
+
+    :catch_0
+    move-exception p0
+
+    new-instance p1, Lorg/bouncycastle/jce/provider/AnnotatedException;
+
+    const-string v0, "Issuing distribution point extension could not be decoded."
+
+    invoke-direct {p1, v0, p0}, Lorg/bouncycastle/jce/provider/AnnotatedException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    throw p1
+.end method
+
+.method protected static processCRLF(Ljava/security/cert/X509CRL;Ljava/lang/Object;Ljava/security/cert/X509Certificate;Ljava/security/PublicKey;Lorg/bouncycastle/jcajce/PKIXExtendedParameters;Ljava/util/List;Lorg/bouncycastle/jcajce/util/JcaJceHelper;)Ljava/util/Set;
+    .locals 14
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Lorg/bouncycastle/jce/provider/AnnotatedException;
+        }
+    .end annotation
+
+    move-object/from16 v1, p2
+
+    new-instance v0, Ljava/security/cert/X509CertSelector;
+
+    invoke-direct {v0}, Ljava/security/cert/X509CertSelector;-><init>()V
+
+    :try_start_0
+    invoke-static {p0}, Lorg/bouncycastle/jce/provider/PrincipalUtils;->getIssuerPrincipal(Ljava/security/cert/X509CRL;)Lorg/bouncycastle/asn1/x500/X500Name;
+
+    move-result-object v2
+
+    invoke-virtual {v2}, Lorg/bouncycastle/asn1/x500/X500Name;->getEncoded()[B
+
+    move-result-object v2
+
+    invoke-virtual {v0, v2}, Ljava/security/cert/X509CertSelector;->setSubject([B)V
+
+    sget-object v2, Lorg/bouncycastle/asn1/x509/Extension;->authorityKeyIdentifier:Lorg/bouncycastle/asn1/ASN1ObjectIdentifier;
+
+    invoke-virtual {v2}, Lorg/bouncycastle/asn1/ASN1ObjectIdentifier;->getId()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {p0, v2}, Ljava/security/cert/X509CRL;->getExtensionValue(Ljava/lang/String;)[B
+
+    move-result-object p0
+
+    if-eqz p0, :cond_0
+
+    invoke-static {p0}, Lorg/bouncycastle/asn1/ASN1OctetString;->getInstance(Ljava/lang/Object;)Lorg/bouncycastle/asn1/ASN1OctetString;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Lorg/bouncycastle/asn1/ASN1OctetString;->getOctets()[B
+
+    move-result-object p0
+
+    invoke-static {p0}, Lorg/bouncycastle/asn1/x509/AuthorityKeyIdentifier;->getInstance(Ljava/lang/Object;)Lorg/bouncycastle/asn1/x509/AuthorityKeyIdentifier;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Lorg/bouncycastle/asn1/x509/AuthorityKeyIdentifier;->getKeyIdentifierObject()Lorg/bouncycastle/asn1/ASN1OctetString;
+
+    move-result-object p0
+
+    if-eqz p0, :cond_0
+
+    const-string v2, "DER"
+
+    invoke-virtual {p0, v2}, Lorg/bouncycastle/asn1/ASN1OctetString;->getEncoded(Ljava/lang/String;)[B
+
+    move-result-object p0
+
+    invoke-virtual {v0, p0}, Ljava/security/cert/X509CertSelector;->setSubjectKeyIdentifier([B)V
+    :try_end_0
+    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_d
+
+    :cond_0
+    new-instance p0, Lorg/bouncycastle/jcajce/PKIXCertStoreSelector$Builder;
+
+    invoke-direct {p0, v0}, Lorg/bouncycastle/jcajce/PKIXCertStoreSelector$Builder;-><init>(Ljava/security/cert/CertSelector;)V
+
+    invoke-virtual {p0}, Lorg/bouncycastle/jcajce/PKIXCertStoreSelector$Builder;->build()Lorg/bouncycastle/jcajce/PKIXCertStoreSelector;
+
+    move-result-object p0
+
+    new-instance v0, Ljava/util/LinkedHashSet;
+
+    invoke-direct {v0}, Ljava/util/LinkedHashSet;-><init>()V
+
+    :try_start_1
+    invoke-virtual/range {p4 .. p4}, Lorg/bouncycastle/jcajce/PKIXExtendedParameters;->getCertificateStores()Ljava/util/List;
+
+    move-result-object v2
+
+    invoke-static {v0, p0, v2}, Lorg/bouncycastle/jce/provider/CertPathValidatorUtilities;->findCertificates(Ljava/util/Set;Lorg/bouncycastle/jcajce/PKIXCertStoreSelector;Ljava/util/List;)V
+
+    invoke-virtual/range {p4 .. p4}, Lorg/bouncycastle/jcajce/PKIXExtendedParameters;->getCertStores()Ljava/util/List;
+
+    move-result-object v2
+
+    invoke-static {v0, p0, v2}, Lorg/bouncycastle/jce/provider/CertPathValidatorUtilities;->findCertificates(Ljava/util/Set;Lorg/bouncycastle/jcajce/PKIXCertStoreSelector;Ljava/util/List;)V
+    :try_end_1
+    .catch Lorg/bouncycastle/jce/provider/AnnotatedException; {:try_start_1 .. :try_end_1} :catch_c
+
+    invoke-virtual {v0, v1}, Ljava/util/LinkedHashSet;->add(Ljava/lang/Object;)Z
+
+    invoke-virtual {v0}, Ljava/util/LinkedHashSet;->iterator()Ljava/util/Iterator;
+
+    move-result-object p0
+
+    new-instance v2, Ljava/util/ArrayList;
+
+    invoke-direct {v2}, Ljava/util/ArrayList;-><init>()V
+
+    new-instance v3, Ljava/util/ArrayList;
+
+    invoke-direct {v3}, Ljava/util/ArrayList;-><init>()V
+
+    const/4 v4, 0x0
+
+    move-object v0, v4
+
+    :goto_0
+    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v5
+
+    const/4 v6, 0x0
+
+    const/4 v7, 0x1
+
+    if-eqz v5, :cond_5
+
+    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v5
+
+    check-cast v5, Ljava/security/cert/X509Certificate;
+
+    invoke-virtual {v5, v1}, Ljava/security/cert/X509Certificate;->equals(Ljava/lang/Object;)Z
+
+    move-result v8
+
+    if-eqz v8, :cond_1
+
+    invoke-interface {v2, v5}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    move-object/from16 v8, p3
+
+    invoke-interface {v3, v8}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    goto :goto_0
+
+    :cond_1
+    move-object/from16 v8, p3
+
+    invoke-static {v5}, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->crlSignerInProgress(Ljava/security/cert/X509Certificate;)Z
+
+    move-result v9
+
+    if-eqz v9, :cond_2
+
+    invoke-interface {v2, v5}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    invoke-virtual {v5}, Ljava/security/cert/X509Certificate;->getPublicKey()Ljava/security/PublicKey;
+
+    move-result-object v5
+
+    invoke-interface {v3, v5}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    goto :goto_0
+
+    :cond_2
+    invoke-static {v5}, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->crlSignerEnter(Ljava/security/cert/X509Certificate;)V
+
+    :try_start_2
+    sget-object v9, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->revChkClass:Ljava/lang/Class;
+
+    if-eqz v9, :cond_3
+
+    new-instance v9, Lorg/bouncycastle/jce/provider/PKIXCertPathBuilderSpi_8;
+
+    invoke-direct {v9, v7}, Lorg/bouncycastle/jce/provider/PKIXCertPathBuilderSpi_8;-><init>(Z)V
+
+    goto :goto_1
+
+    :cond_3
+    new-instance v9, Lorg/bouncycastle/jce/provider/PKIXCertPathBuilderSpi;
+
+    invoke-direct {v9, v7}, Lorg/bouncycastle/jce/provider/PKIXCertPathBuilderSpi;-><init>(Z)V
+
+    :goto_1
+    new-instance v10, Ljava/security/cert/X509CertSelector;
+
+    invoke-direct {v10}, Ljava/security/cert/X509CertSelector;-><init>()V
+
+    invoke-virtual {v10, v5}, Ljava/security/cert/X509CertSelector;->setCertificate(Ljava/security/cert/X509Certificate;)V
+
+    new-instance v11, Lorg/bouncycastle/jcajce/PKIXExtendedParameters$Builder;
+    :try_end_2
+    .catch Ljava/security/cert/CertPathBuilderException; {:try_start_2 .. :try_end_2} :catch_b
+    .catch Ljava/security/cert/CertPathValidatorException; {:try_start_2 .. :try_end_2} :catch_a
+    .catch Ljava/lang/Exception; {:try_start_2 .. :try_end_2} :catch_9
+    .catchall {:try_start_2 .. :try_end_2} :catchall_0
+
+    move-object/from16 v12, p4
+
+    :try_start_3
+    invoke-direct {v11, v12}, Lorg/bouncycastle/jcajce/PKIXExtendedParameters$Builder;-><init>(Lorg/bouncycastle/jcajce/PKIXExtendedParameters;)V
+
+    new-instance v13, Lorg/bouncycastle/jcajce/PKIXCertStoreSelector$Builder;
+
+    invoke-direct {v13, v10}, Lorg/bouncycastle/jcajce/PKIXCertStoreSelector$Builder;-><init>(Ljava/security/cert/CertSelector;)V
+
+    invoke-virtual {v13}, Lorg/bouncycastle/jcajce/PKIXCertStoreSelector$Builder;->build()Lorg/bouncycastle/jcajce/PKIXCertStoreSelector;
+
+    move-result-object v10
+
+    invoke-virtual {v11, v10}, Lorg/bouncycastle/jcajce/PKIXExtendedParameters$Builder;->setTargetConstraints(Lorg/bouncycastle/jcajce/PKIXCertStoreSelector;)Lorg/bouncycastle/jcajce/PKIXExtendedParameters$Builder;
+
+    move-result-object v10
+    :try_end_3
+    .catch Ljava/security/cert/CertPathBuilderException; {:try_start_3 .. :try_end_3} :catch_8
+    .catch Ljava/security/cert/CertPathValidatorException; {:try_start_3 .. :try_end_3} :catch_7
+    .catch Ljava/lang/Exception; {:try_start_3 .. :try_end_3} :catch_6
+    .catchall {:try_start_3 .. :try_end_3} :catchall_0
+
+    move-object/from16 v11, p5
+
+    :try_start_4
+    invoke-interface {v11, v5}, Ljava/util/List;->contains(Ljava/lang/Object;)Z
+
+    move-result v13
+
+    if-eqz v13, :cond_4
+
+    invoke-virtual {v10, v6}, Lorg/bouncycastle/jcajce/PKIXExtendedParameters$Builder;->setRevocationEnabled(Z)V
+
+    goto :goto_2
+
+    :cond_4
+    invoke-virtual {v10, v7}, Lorg/bouncycastle/jcajce/PKIXExtendedParameters$Builder;->setRevocationEnabled(Z)V
+
+    :goto_2
+    new-instance v7, Lorg/bouncycastle/jcajce/PKIXExtendedBuilderParameters$Builder;
+
+    invoke-virtual {v10}, Lorg/bouncycastle/jcajce/PKIXExtendedParameters$Builder;->build()Lorg/bouncycastle/jcajce/PKIXExtendedParameters;
+
+    move-result-object v10
+
+    invoke-direct {v7, v10}, Lorg/bouncycastle/jcajce/PKIXExtendedBuilderParameters$Builder;-><init>(Lorg/bouncycastle/jcajce/PKIXExtendedParameters;)V
+
+    invoke-virtual {v7}, Lorg/bouncycastle/jcajce/PKIXExtendedBuilderParameters$Builder;->build()Lorg/bouncycastle/jcajce/PKIXExtendedBuilderParameters;
+
+    move-result-object v7
+
+    invoke-virtual {v9, v7}, Ljava/security/cert/CertPathBuilderSpi;->engineBuild(Ljava/security/cert/CertPathParameters;)Ljava/security/cert/CertPathBuilderResult;
+
+    move-result-object v7
+
+    invoke-interface {v7}, Ljava/security/cert/CertPathBuilderResult;->getCertPath()Ljava/security/cert/CertPath;
+
+    move-result-object v7
+
+    invoke-virtual {v7}, Ljava/security/cert/CertPath;->getCertificates()Ljava/util/List;
+
+    move-result-object v7
+
+    invoke-interface {v2, v5}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    :try_end_4
+    .catch Ljava/security/cert/CertPathBuilderException; {:try_start_4 .. :try_end_4} :catch_5
+    .catch Ljava/security/cert/CertPathValidatorException; {:try_start_4 .. :try_end_4} :catch_4
+    .catch Ljava/lang/Exception; {:try_start_4 .. :try_end_4} :catch_3
+    .catchall {:try_start_4 .. :try_end_4} :catchall_0
+
+    move-object/from16 v9, p6
+
+    :try_start_5
+    invoke-static {v7, v6, v9}, Lorg/bouncycastle/jce/provider/CertPathValidatorUtilities;->getNextWorkingKey(Ljava/util/List;ILorg/bouncycastle/jcajce/util/JcaJceHelper;)Ljava/security/PublicKey;
+
+    move-result-object v6
+
+    invoke-interface {v3, v6}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+    :try_end_5
+    .catch Ljava/security/cert/CertPathBuilderException; {:try_start_5 .. :try_end_5} :catch_2
+    .catch Ljava/security/cert/CertPathValidatorException; {:try_start_5 .. :try_end_5} :catch_1
+    .catch Ljava/lang/Exception; {:try_start_5 .. :try_end_5} :catch_0
+    .catchall {:try_start_5 .. :try_end_5} :catchall_0
+
+    invoke-static {v5}, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->crlSignerExit(Ljava/security/cert/X509Certificate;)V
+
+    goto/16 :goto_0
+
+    :catch_0
+    move-exception v0
+
+    goto :goto_5
+
+    :catch_1
+    move-exception v0
+
+    goto :goto_8
+
+    :catch_2
+    move-exception v0
+
+    goto :goto_b
+
+    :catch_3
+    move-exception v0
+
+    goto :goto_4
+
+    :catch_4
+    move-exception v0
+
+    goto :goto_7
+
+    :catch_5
+    move-exception v0
+
+    goto :goto_a
+
+    :catch_6
+    move-exception v0
+
+    goto :goto_3
+
+    :catch_7
+    move-exception v0
+
+    goto :goto_6
+
+    :catch_8
+    move-exception v0
+
+    goto :goto_9
+
+    :catchall_0
+    move-exception v0
+
+    move-object p0, v0
+
+    goto :goto_d
+
+    :catch_9
+    move-exception v0
+
+    move-object/from16 v12, p4
+
+    :goto_3
+    move-object/from16 v11, p5
+
+    :goto_4
+    move-object/from16 v9, p6
+
+    :goto_5
+    :try_start_6
+    new-instance v6, Lorg/bouncycastle/jce/provider/AnnotatedException;
+
+    invoke-virtual {v0}, Ljava/lang/Exception;->getMessage()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-direct {v6, v0}, Lorg/bouncycastle/jce/provider/AnnotatedException;-><init>(Ljava/lang/String;)V
+
+    goto :goto_c
+
+    :catch_a
+    move-exception v0
+
+    move-object/from16 v12, p4
+
+    :goto_6
+    move-object/from16 v11, p5
+
+    :goto_7
+    move-object/from16 v9, p6
+
+    :goto_8
+    new-instance v6, Lorg/bouncycastle/jce/provider/AnnotatedException;
+
+    const-string v7, "Public key of issuer certificate of CRL could not be retrieved."
+
+    invoke-direct {v6, v7, v0}, Lorg/bouncycastle/jce/provider/AnnotatedException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    goto :goto_c
+
+    :catch_b
+    move-exception v0
+
+    move-object/from16 v12, p4
+
+    :goto_9
+    move-object/from16 v11, p5
+
+    :goto_a
+    move-object/from16 v9, p6
+
+    :goto_b
+    new-instance v6, Lorg/bouncycastle/jce/provider/AnnotatedException;
+
+    const-string v7, "CertPath for CRL signer failed to validate. Per RFC 5280 sec. 6.3.3 (f) the CRL issuer\'s certification path must be anchored at the same trust anchor as the certificate being checked."
+
+    invoke-direct {v6, v7, v0}, Lorg/bouncycastle/jce/provider/AnnotatedException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+    :try_end_6
+    .catchall {:try_start_6 .. :try_end_6} :catchall_0
+
+    :goto_c
+    invoke-static {v5}, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->crlSignerExit(Ljava/security/cert/X509Certificate;)V
+
+    move-object v0, v6
+
+    goto/16 :goto_0
+
+    :goto_d
+    invoke-static {v5}, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->crlSignerExit(Ljava/security/cert/X509Certificate;)V
+
+    throw p0
+
+    :cond_5
+    new-instance p0, Ljava/util/HashSet;
+
+    invoke-direct {p0}, Ljava/util/HashSet;-><init>()V
+
+    :goto_e
+    invoke-interface {v2}, Ljava/util/List;->size()I
+
+    move-result v1
+
+    if-ge v6, v1, :cond_a
+
+    invoke-interface {v2, v6}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Ljava/security/cert/X509Certificate;
+
+    invoke-virtual {v1}, Ljava/security/cert/X509Certificate;->getKeyUsage()[Z
+
+    move-result-object v1
+
+    if-nez v1, :cond_8
+
+    const-string v1, "org.bouncycastle.x509.allow_ca_without_crl_sign"
+
+    invoke-static {v1, v7}, Lorg/bouncycastle/util/Properties;->isOverrideSet(Ljava/lang/String;Z)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_7
+
+    :cond_6
+    invoke-interface {v3, v6}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v1
+
+    invoke-interface {p0, v1}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
+
+    goto :goto_10
+
+    :cond_7
+    new-instance v1, Lorg/bouncycastle/jce/provider/AnnotatedException;
+
+    const-string v4, "No key usage extension on CRL issuer certificate."
+
+    invoke-direct {v1, v4}, Lorg/bouncycastle/jce/provider/AnnotatedException;-><init>(Ljava/lang/String;)V
+
+    goto :goto_f
+
+    :cond_8
+    array-length v5, v1
+
+    const/4 v8, 0x6
+
+    if-le v5, v8, :cond_9
+
+    aget-boolean v1, v1, v8
+
+    if-nez v1, :cond_6
+
+    :cond_9
+    new-instance v1, Lorg/bouncycastle/jce/provider/AnnotatedException;
+
+    const-string v4, "Issuer certificate key usage extension does not permit CRL signing."
+
+    invoke-direct {v1, v4}, Lorg/bouncycastle/jce/provider/AnnotatedException;-><init>(Ljava/lang/String;)V
+
+    :goto_f
+    move-object v4, v1
+
+    :goto_10
+    add-int/lit8 v6, v6, 0x1
+
+    goto :goto_e
+
+    :cond_a
+    invoke-interface {p0}, Ljava/util/Set;->isEmpty()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_d
+
+    if-nez v0, :cond_c
+
+    if-eqz v4, :cond_b
+
+    throw v4
+
+    :cond_b
+    new-instance p0, Lorg/bouncycastle/jce/provider/AnnotatedException;
+
+    const-string v0, "Cannot find a valid issuer certificate."
+
+    invoke-direct {p0, v0}, Lorg/bouncycastle/jce/provider/AnnotatedException;-><init>(Ljava/lang/String;)V
+
+    throw p0
+
+    :cond_c
+    throw v0
+
+    :cond_d
+    return-object p0
+
+    :catch_c
+    move-exception v0
+
+    move-object p0, v0
+
+    new-instance v0, Lorg/bouncycastle/jce/provider/AnnotatedException;
+
+    const-string v1, "Issuer certificate for CRL cannot be searched."
+
+    invoke-direct {v0, v1, p0}, Lorg/bouncycastle/jce/provider/AnnotatedException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    throw v0
+
+    :catch_d
+    move-exception v0
+
+    move-object p0, v0
+
+    new-instance v0, Lorg/bouncycastle/jce/provider/AnnotatedException;
+
+    const-string v1, "Subject criteria for certificate selector to find issuer certificate for CRL could not be set."
+
+    invoke-direct {v0, v1, p0}, Lorg/bouncycastle/jce/provider/AnnotatedException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    throw v0
+.end method
+
+.method protected static processCRLG(Ljava/security/cert/X509CRL;Ljava/util/Set;)Ljava/security/PublicKey;
+    .locals 2
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Lorg/bouncycastle/jce/provider/AnnotatedException;
+        }
+    .end annotation
+
+    invoke-interface {p1}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
+
+    move-result-object p1
+
+    const/4 v0, 0x0
+
+    :goto_0
+    invoke-interface {p1}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_0
+
+    invoke-interface {p1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/security/PublicKey;
+
+    :try_start_0
+    invoke-virtual {p0, v0}, Ljava/security/cert/X509CRL;->verify(Ljava/security/PublicKey;)V
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+
+    return-object v0
+
+    :catch_0
+    move-exception v0
+
+    goto :goto_0
+
+    :cond_0
+    new-instance p0, Lorg/bouncycastle/jce/provider/AnnotatedException;
+
+    const-string p1, "Cannot verify CRL."
+
+    invoke-direct {p0, p1, v0}, Lorg/bouncycastle/jce/provider/AnnotatedException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    throw p0
+.end method
+
+.method protected static processCRLH(Ljava/util/Set;Ljava/security/PublicKey;)Ljava/security/cert/X509CRL;
+    .locals 3
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Lorg/bouncycastle/jce/provider/AnnotatedException;
+        }
+    .end annotation
+
+    invoke-interface {p0}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
+
+    move-result-object p0
+
+    const/4 v0, 0x0
+
+    move-object v1, v0
+
+    :goto_0
+    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_0
+
+    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Ljava/security/cert/X509CRL;
+
+    :try_start_0
+    invoke-virtual {v1, p1}, Ljava/security/cert/X509CRL;->verify(Ljava/security/PublicKey;)V
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+
+    return-object v1
+
+    :catch_0
+    move-exception v1
+
+    goto :goto_0
+
+    :cond_0
+    if-nez v1, :cond_1
+
+    return-object v0
+
+    :cond_1
+    new-instance p0, Lorg/bouncycastle/jce/provider/AnnotatedException;
+
+    const-string p1, "Cannot verify delta CRL."
+
+    invoke-direct {p0, p1, v1}, Lorg/bouncycastle/jce/provider/AnnotatedException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+
+    throw p0
+.end method
+
+.method static processCRLI(Ljava/util/Date;Ljava/security/cert/X509CRL;Ljava/lang/Object;Lorg/bouncycastle/jce/provider/CertStatus;)V
+    .locals 0
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Lorg/bouncycastle/jce/provider/AnnotatedException;
+        }
+    .end annotation
+
+    invoke-static {p0, p1, p2, p3}, Lorg/bouncycastle/jce/provider/CertPathValidatorUtilities;->getCertStatus(Ljava/util/Date;Ljava/security/cert/X509CRL;Ljava/lang/Object;Lorg/bouncycastle/jce/provider/CertStatus;)V
+
+    return-void
+.end method
+
+.method static processCRLJ(Ljava/util/Date;Ljava/security/cert/X509CRL;Ljava/lang/Object;Lorg/bouncycastle/jce/provider/CertStatus;)V
+    .locals 2
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Lorg/bouncycastle/jce/provider/AnnotatedException;
+        }
+    .end annotation
+
+    invoke-virtual {p3}, Lorg/bouncycastle/jce/provider/CertStatus;->getCertStatus()I
+
+    move-result v0
+
+    const/16 v1, 0xb
+
+    if-ne v0, v1, :cond_0
+
+    invoke-static {p0, p1, p2, p3}, Lorg/bouncycastle/jce/provider/CertPathValidatorUtilities;->getCertStatus(Ljava/util/Date;Ljava/security/cert/X509CRL;Ljava/lang/Object;Lorg/bouncycastle/jce/provider/CertStatus;)V
+
+    :cond_0
+    return-void
+.end method
+
+.method protected static processCertA(Ljava/security/cert/CertPath;Lorg/bouncycastle/jcajce/PKIXExtendedParameters;Ljava/util/Date;Lorg/bouncycastle/jcajce/PKIXCertRevocationChecker;ILjava/security/PublicKey;ZLorg/bouncycastle/asn1/x500/X500Name;Ljava/security/cert/X509Certificate;)V
+    .locals 9
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/security/cert/CertPathValidatorException;
+        }
+    .end annotation
+
+    move-object/from16 v7, p7
+
+    const-string v1, "Could not validate certificate: "
+
+    invoke-virtual {p0}, Ljava/security/cert/CertPath;->getCertificates()Ljava/util/List;
+
+    move-result-object v0
+
+    invoke-interface {v0, p4}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    move-object v8, v0
+
+    check-cast v8, Ljava/security/cert/X509Certificate;
+
+    if-nez p6, :cond_0
+
+    :try_start_0
+    invoke-virtual {p1}, Lorg/bouncycastle/jcajce/PKIXExtendedParameters;->getSigProvider()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-static {v8, p5, v0}, Lorg/bouncycastle/jce/provider/CertPathValidatorUtilities;->verifyX509Certificate(Ljava/security/cert/X509Certificate;Ljava/security/PublicKey;Ljava/lang/String;)V
+    :try_end_0
+    .catch Ljava/security/GeneralSecurityException; {:try_start_0 .. :try_end_0} :catch_0
+
+    goto :goto_0
+
+    :catch_0
+    move-exception v0
+
+    new-instance v1, Ljava/security/cert/CertPathValidatorException;
+
+    const-string v2, "Could not validate certificate signature."
+
+    invoke-direct {v1, v2, v0, p0, p4}, Ljava/security/cert/CertPathValidatorException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;Ljava/security/cert/CertPath;I)V
+
+    throw v1
+
+    :cond_0
+    :goto_0
+    :try_start_1
+    invoke-virtual {p1}, Lorg/bouncycastle/jcajce/PKIXExtendedParameters;->getValidityModel()I
+
+    move-result v0
+
+    invoke-static {p2, v0, p0, p4}, Lorg/bouncycastle/jce/provider/CertPathValidatorUtilities;->getValidCertDateFromValidityModel(Ljava/util/Date;ILjava/security/cert/CertPath;I)Ljava/util/Date;
+
+    move-result-object v2
+    :try_end_1
+    .catch Lorg/bouncycastle/jce/provider/AnnotatedException; {:try_start_1 .. :try_end_1} :catch_3
+
+    :try_start_2
+    invoke-virtual {v8, v2}, Ljava/security/cert/X509Certificate;->checkValidity(Ljava/util/Date;)V
+    :try_end_2
+    .catch Ljava/security/cert/CertificateExpiredException; {:try_start_2 .. :try_end_2} :catch_2
+    .catch Ljava/security/cert/CertificateNotYetValidException; {:try_start_2 .. :try_end_2} :catch_1
+
+    if-eqz p3, :cond_1
+
+    new-instance v0, Lorg/bouncycastle/jcajce/PKIXCertRevocationCheckerParameters;
+
+    move-object v3, p0
+
+    move-object v1, p1
+
+    move v4, p4
+
+    move-object v6, p5
+
+    move-object/from16 v5, p8
+
+    invoke-direct/range {v0 .. v6}, Lorg/bouncycastle/jcajce/PKIXCertRevocationCheckerParameters;-><init>(Lorg/bouncycastle/jcajce/PKIXExtendedParameters;Ljava/util/Date;Ljava/security/cert/CertPath;ILjava/security/cert/X509Certificate;Ljava/security/PublicKey;)V
+
+    invoke-interface {p3, v0}, Lorg/bouncycastle/jcajce/PKIXCertRevocationChecker;->initialize(Lorg/bouncycastle/jcajce/PKIXCertRevocationCheckerParameters;)V
+
+    invoke-interface {p3, v8}, Lorg/bouncycastle/jcajce/PKIXCertRevocationChecker;->check(Ljava/security/cert/Certificate;)V
+
+    :cond_1
+    invoke-static {v8}, Lorg/bouncycastle/jce/provider/PrincipalUtils;->getIssuerPrincipal(Ljava/security/cert/X509Certificate;)Lorg/bouncycastle/asn1/x500/X500Name;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v7}, Lorg/bouncycastle/asn1/x500/X500Name;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_2
+
+    return-void
+
+    :cond_2
+    new-instance v1, Ljava/security/cert/CertPathValidatorException;
+
+    new-instance v2, Ljava/lang/StringBuilder;
+
+    const-string v5, "IssuerName("
+
+    invoke-direct {v2, v5}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v2, v0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v2, ") does not match SubjectName("
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0, v7}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    const-string v2, ") of signing certificate."
+
+    invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v0
+
+    const/4 v2, 0x0
+
+    invoke-direct {v1, v0, v2, p0, p4}, Ljava/security/cert/CertPathValidatorException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;Ljava/security/cert/CertPath;I)V
+
+    throw v1
+
+    :catch_1
+    move-exception v0
+
+    new-instance v2, Ljava/security/cert/CertPathValidatorException;
+
+    new-instance v5, Ljava/lang/StringBuilder;
+
+    invoke-direct {v5, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v0}, Ljava/security/cert/CertificateNotYetValidException;->getMessage()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v5, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-direct {v2, v1, v0, p0, p4}, Ljava/security/cert/CertPathValidatorException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;Ljava/security/cert/CertPath;I)V
+
+    throw v2
+
+    :catch_2
+    move-exception v0
+
+    new-instance v2, Ljava/security/cert/CertPathValidatorException;
+
+    new-instance v5, Ljava/lang/StringBuilder;
+
+    invoke-direct {v5, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+
+    invoke-virtual {v0}, Ljava/security/cert/CertificateExpiredException;->getMessage()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v5, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-direct {v2, v1, v0, p0, p4}, Ljava/security/cert/CertPathValidatorException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;Ljava/security/cert/CertPath;I)V
+
+    throw v2
+
+    :catch_3
+    move-exception v0
+
+    new-instance v1, Ljava/security/cert/CertPathValidatorException;
+
+    const-string v2, "Could not validate time of certificate."
+
+    invoke-direct {v1, v2, v0, p0, p4}, Ljava/security/cert/CertPathValidatorException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;Ljava/security/cert/CertPath;I)V
+
+    throw v1
+.end method
+
+.method protected static processCertBC(Ljava/security/cert/CertPath;ILorg/bouncycastle/jce/provider/PKIXNameConstraintValidator;Z)V
+    .locals 4
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/security/cert/CertPathValidatorException;
+        }
+    .end annotation
+
+    invoke-virtual {p0}, Ljava/security/cert/CertPath;->getCertificates()Ljava/util/List;
+
+    move-result-object v0
+
+    invoke-interface {v0, p1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Ljava/security/cert/X509Certificate;
+
+    invoke-interface {v0}, Ljava/util/List;->size()I
+
+    move-result v0
+
+    sub-int v2, v0, p1
+
+    if-lt v2, v0, :cond_0
+
+    if-eqz p3, :cond_1
+
+    :cond_0
+    invoke-static {v1}, Lorg/bouncycastle/jce/provider/CertPathValidatorUtilities;->isSelfIssued(Ljava/security/cert/X509Certificate;)Z
+
+    move-result p3
+
+    if-eqz p3, :cond_1
+
+    goto :goto_2
+
+    :cond_1
+    invoke-static {v1}, Lorg/bouncycastle/jce/provider/PrincipalUtils;->getSubjectPrincipal(Ljava/security/cert/X509Certificate;)Lorg/bouncycastle/asn1/x500/X500Name;
+
+    move-result-object p3
+
+    :try_start_0
+    invoke-static {p3}, Lorg/bouncycastle/asn1/ASN1Sequence;->getInstance(Ljava/lang/Object;)Lorg/bouncycastle/asn1/ASN1Sequence;
+
+    move-result-object p3
+    :try_end_0
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_5
+
+    :try_start_1
+    invoke-virtual {p2, p3}, Lorg/bouncycastle/jce/provider/PKIXNameConstraintValidator;->checkPermittedDN(Lorg/bouncycastle/asn1/ASN1Sequence;)V
+
+    invoke-virtual {p2, p3}, Lorg/bouncycastle/jce/provider/PKIXNameConstraintValidator;->checkExcludedDN(Lorg/bouncycastle/asn1/ASN1Sequence;)V
+    :try_end_1
+    .catch Lorg/bouncycastle/jce/provider/PKIXNameConstraintValidatorException; {:try_start_1 .. :try_end_1} :catch_4
+
+    :try_start_2
+    sget-object v0, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->SUBJECT_ALTERNATIVE_NAME:Ljava/lang/String;
+
+    invoke-static {v1, v0}, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->getExtensionValue(Ljava/security/cert/X509Extension;Ljava/lang/String;)Lorg/bouncycastle/asn1/ASN1Primitive;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lorg/bouncycastle/asn1/x509/GeneralNames;->getInstance(Ljava/lang/Object;)Lorg/bouncycastle/asn1/x509/GeneralNames;
+
+    move-result-object v0
+    :try_end_2
+    .catch Ljava/lang/Exception; {:try_start_2 .. :try_end_2} :catch_3
+
+    invoke-static {p3}, Lorg/bouncycastle/asn1/x500/X500Name;->getInstance(Ljava/lang/Object;)Lorg/bouncycastle/asn1/x500/X500Name;
+
+    move-result-object p3
+
+    invoke-static {p3}, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->extractEmailAddressesFromSubjectDN(Lorg/bouncycastle/asn1/x500/X500Name;)[Ljava/lang/String;
+
+    move-result-object p3
+
+    const/4 v1, 0x0
+
+    move v2, v1
+
+    :goto_0
+    array-length v3, p3
+
+    if-eq v2, v3, :cond_2
+
+    :try_start_3
+    aget-object v3, p3, v2
+
+    invoke-virtual {p2, v3}, Lorg/bouncycastle/jce/provider/PKIXNameConstraintValidator;->checkPermittedEmail(Ljava/lang/String;)V
+
+    aget-object v3, p3, v2
+
+    invoke-virtual {p2, v3}, Lorg/bouncycastle/jce/provider/PKIXNameConstraintValidator;->checkExcludedEmail(Ljava/lang/String;)V
+    :try_end_3
+    .catch Lorg/bouncycastle/jce/provider/PKIXNameConstraintValidatorException; {:try_start_3 .. :try_end_3} :catch_0
+
+    add-int/lit8 v2, v2, 0x1
+
+    goto :goto_0
+
+    :catch_0
+    move-exception p2
+
+    new-instance p3, Ljava/security/cert/CertPathValidatorException;
+
+    const-string v0, "Subtree check for certificate subject alternative email failed."
+
+    invoke-direct {p3, v0, p2, p0, p1}, Ljava/security/cert/CertPathValidatorException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;Ljava/security/cert/CertPath;I)V
+
+    throw p3
+
+    :cond_2
+    if-eqz v0, :cond_3
+
+    :try_start_4
+    invoke-virtual {v0}, Lorg/bouncycastle/asn1/x509/GeneralNames;->getNames()[Lorg/bouncycastle/asn1/x509/GeneralName;
+
+    move-result-object p3
+    :try_end_4
+    .catch Ljava/lang/Exception; {:try_start_4 .. :try_end_4} :catch_2
+
+    :goto_1
+    array-length v0, p3
+
+    if-ge v1, v0, :cond_3
+
+    :try_start_5
+    aget-object v0, p3, v1
+
+    invoke-virtual {p2, v0}, Lorg/bouncycastle/jce/provider/PKIXNameConstraintValidator;->checkPermitted(Lorg/bouncycastle/asn1/x509/GeneralName;)V
+
+    aget-object v0, p3, v1
+
+    invoke-virtual {p2, v0}, Lorg/bouncycastle/jce/provider/PKIXNameConstraintValidator;->checkExcluded(Lorg/bouncycastle/asn1/x509/GeneralName;)V
+    :try_end_5
+    .catch Lorg/bouncycastle/jce/provider/PKIXNameConstraintValidatorException; {:try_start_5 .. :try_end_5} :catch_1
+
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_1
+
+    :catch_1
+    move-exception p2
+
+    new-instance p3, Ljava/security/cert/CertPathValidatorException;
+
+    const-string v0, "Subtree check for certificate subject alternative name failed."
+
+    invoke-direct {p3, v0, p2, p0, p1}, Ljava/security/cert/CertPathValidatorException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;Ljava/security/cert/CertPath;I)V
+
+    throw p3
+
+    :catch_2
+    move-exception p2
+
+    new-instance p3, Ljava/security/cert/CertPathValidatorException;
+
+    const-string v0, "Subject alternative name contents could not be decoded."
+
+    invoke-direct {p3, v0, p2, p0, p1}, Ljava/security/cert/CertPathValidatorException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;Ljava/security/cert/CertPath;I)V
+
+    throw p3
+
+    :cond_3
+    :goto_2
+    return-void
+
+    :catch_3
+    move-exception p2
+
+    new-instance p3, Ljava/security/cert/CertPathValidatorException;
+
+    const-string v0, "Subject alternative name extension could not be decoded."
+
+    invoke-direct {p3, v0, p2, p0, p1}, Ljava/security/cert/CertPathValidatorException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;Ljava/security/cert/CertPath;I)V
+
+    throw p3
+
+    :catch_4
+    move-exception p2
+
+    new-instance p3, Ljava/security/cert/CertPathValidatorException;
+
+    const-string v0, "Subtree check for certificate subject failed."
+
+    invoke-direct {p3, v0, p2, p0, p1}, Ljava/security/cert/CertPathValidatorException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;Ljava/security/cert/CertPath;I)V
+
+    throw p3
+
+    :catch_5
+    move-exception p2
+
+    new-instance p3, Ljava/security/cert/CertPathValidatorException;
+
+    const-string v0, "Exception extracting subject name when checking subtrees."
+
+    invoke-direct {p3, v0, p2, p0, p1}, Ljava/security/cert/CertPathValidatorException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;Ljava/security/cert/CertPath;I)V
+
+    throw p3
+.end method
+
+.method protected static processCertD(Ljava/security/cert/CertPath;ILjava/util/Set;Lorg/bouncycastle/jcajce/PKIXPolicyNode;[Ljava/util/List;IZ)Lorg/bouncycastle/jcajce/PKIXPolicyNode;
+    .locals 14
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/security/cert/CertPathValidatorException;
+        }
+    .end annotation
+
+    move-object/from16 v0, p2
+
+    move-object/from16 v2, p3
+
+    move-object/from16 v3, p4
+
+    invoke-virtual {p0}, Ljava/security/cert/CertPath;->getCertificates()Ljava/util/List;
+
+    move-result-object v4
+
+    invoke-interface {v4, p1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v5
+
+    check-cast v5, Ljava/security/cert/X509Certificate;
+
+    invoke-interface {v4}, Ljava/util/List;->size()I
+
+    move-result v4
+
+    sub-int v8, v4, p1
+
+    :try_start_0
+    sget-object v6, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->CERTIFICATE_POLICIES:Ljava/lang/String;
+
+    invoke-static {v5, v6}, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->getExtensionValue(Ljava/security/cert/X509Extension;Ljava/lang/String;)Lorg/bouncycastle/asn1/ASN1Primitive;
+
+    move-result-object v6
+
+    invoke-static {v6}, Lorg/bouncycastle/asn1/ASN1Sequence;->getInstance(Ljava/lang/Object;)Lorg/bouncycastle/asn1/ASN1Sequence;
+
+    move-result-object v6
+    :try_end_0
+    .catch Lorg/bouncycastle/jce/provider/AnnotatedException; {:try_start_0 .. :try_end_0} :catch_1
+
+    if-eqz v6, :cond_e
+
+    if-eqz v2, :cond_e
+
+    invoke-virtual {v6}, Lorg/bouncycastle/asn1/ASN1Sequence;->getObjects()Ljava/util/Enumeration;
+
+    move-result-object v7
+
+    new-instance v9, Ljava/util/HashSet;
+
+    invoke-direct {v9}, Ljava/util/HashSet;-><init>()V
+
+    :cond_0
+    :goto_0
+    invoke-interface {v7}, Ljava/util/Enumeration;->hasMoreElements()Z
+
+    move-result v10
+
+    const-string v11, "2.5.29.32.0"
+
+    if-eqz v10, :cond_1
+
+    invoke-interface {v7}, Ljava/util/Enumeration;->nextElement()Ljava/lang/Object;
+
+    move-result-object v10
+
+    invoke-static {v10}, Lorg/bouncycastle/asn1/x509/PolicyInformation;->getInstance(Ljava/lang/Object;)Lorg/bouncycastle/asn1/x509/PolicyInformation;
+
+    move-result-object v10
+
+    invoke-virtual {v10}, Lorg/bouncycastle/asn1/x509/PolicyInformation;->getPolicyIdentifier()Lorg/bouncycastle/asn1/ASN1ObjectIdentifier;
+
+    move-result-object v12
+
+    invoke-virtual {v12}, Lorg/bouncycastle/asn1/ASN1ObjectIdentifier;->getId()Ljava/lang/String;
+
+    move-result-object v13
+
+    invoke-interface {v9, v13}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
+
+    invoke-virtual {v12}, Lorg/bouncycastle/asn1/ASN1ObjectIdentifier;->getId()Ljava/lang/String;
+
+    move-result-object v13
+
+    invoke-virtual {v11, v13}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v11
+
+    if-nez v11, :cond_0
+
+    :try_start_1
+    invoke-virtual {v10}, Lorg/bouncycastle/asn1/x509/PolicyInformation;->getPolicyQualifiers()Lorg/bouncycastle/asn1/ASN1Sequence;
+
+    move-result-object v10
+
+    invoke-static {v10}, Lorg/bouncycastle/jce/provider/CertPathValidatorUtilities;->getQualifierSet(Lorg/bouncycastle/asn1/ASN1Sequence;)Ljava/util/Set;
+
+    move-result-object v10
+    :try_end_1
+    .catch Ljava/security/cert/CertPathValidatorException; {:try_start_1 .. :try_end_1} :catch_0
+
+    invoke-static {v8, v3, v12, v10}, Lorg/bouncycastle/jce/provider/CertPathValidatorUtilities;->processCertD1i(I[Ljava/util/List;Lorg/bouncycastle/asn1/ASN1ObjectIdentifier;Ljava/util/Set;)Z
+
+    move-result v11
+
+    if-nez v11, :cond_0
+
+    invoke-static {v8, v3, v12, v10}, Lorg/bouncycastle/jce/provider/CertPathValidatorUtilities;->processCertD1ii(I[Ljava/util/List;Lorg/bouncycastle/asn1/ASN1ObjectIdentifier;Ljava/util/Set;)V
+
+    goto :goto_0
+
+    :catch_0
+    move-exception v0
+
+    new-instance v2, Ljava/security/cert/CertPathValidatorException;
+
+    const-string v3, "Policy qualifier info set could not be built."
+
+    invoke-direct {v2, v3, v0, p0, p1}, Ljava/security/cert/CertPathValidatorException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;Ljava/security/cert/CertPath;I)V
+
+    throw v2
+
+    :cond_1
+    invoke-interface {v0}, Ljava/util/Set;->isEmpty()Z
+
+    move-result p0
+
+    if-nez p0, :cond_5
+
+    invoke-interface {v0, v11}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+
+    move-result p0
+
+    if-eqz p0, :cond_2
+
+    goto :goto_2
+
+    :cond_2
+    invoke-interface {v0}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
+
+    move-result-object p0
+
+    new-instance v1, Ljava/util/HashSet;
+
+    invoke-direct {v1}, Ljava/util/HashSet;-><init>()V
+
+    :cond_3
+    :goto_1
+    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v7
+
+    if-eqz v7, :cond_4
+
+    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v7
+
+    invoke-interface {v9, v7}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+
+    move-result v10
+
+    if-eqz v10, :cond_3
+
+    invoke-interface {v1, v7}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
+
+    goto :goto_1
+
+    :cond_4
+    invoke-interface {v0}, Ljava/util/Set;->clear()V
+
+    invoke-interface {v0, v1}, Ljava/util/Set;->addAll(Ljava/util/Collection;)Z
+
+    goto :goto_3
+
+    :cond_5
+    :goto_2
+    invoke-interface {v0}, Ljava/util/Set;->clear()V
+
+    invoke-interface {v0, v9}, Ljava/util/Set;->addAll(Ljava/util/Collection;)Z
+
+    :goto_3
+    const/4 p0, 0x0
+
+    if-gtz p5, :cond_7
+
+    if-lt v8, v4, :cond_6
+
+    if-eqz p6, :cond_c
+
+    :cond_6
+    invoke-static {v5}, Lorg/bouncycastle/jce/provider/CertPathValidatorUtilities;->isSelfIssued(Ljava/security/cert/X509Certificate;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_c
+
+    :cond_7
+    invoke-virtual {v6}, Lorg/bouncycastle/asn1/ASN1Sequence;->getObjects()Ljava/util/Enumeration;
+
+    move-result-object v0
+
+    :cond_8
+    invoke-interface {v0}, Ljava/util/Enumeration;->hasMoreElements()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_c
+
+    invoke-interface {v0}, Ljava/util/Enumeration;->nextElement()Ljava/lang/Object;
+
+    move-result-object v1
+
+    invoke-static {v1}, Lorg/bouncycastle/asn1/x509/PolicyInformation;->getInstance(Ljava/lang/Object;)Lorg/bouncycastle/asn1/x509/PolicyInformation;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Lorg/bouncycastle/asn1/x509/PolicyInformation;->getPolicyIdentifier()Lorg/bouncycastle/asn1/ASN1ObjectIdentifier;
+
+    move-result-object v4
+
+    invoke-virtual {v4}, Lorg/bouncycastle/asn1/ASN1ObjectIdentifier;->getId()Ljava/lang/String;
+
+    move-result-object v4
+
+    invoke-virtual {v11, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v4
+
+    if-eqz v4, :cond_8
+
+    invoke-virtual {v1}, Lorg/bouncycastle/asn1/x509/PolicyInformation;->getPolicyQualifiers()Lorg/bouncycastle/asn1/ASN1Sequence;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lorg/bouncycastle/jce/provider/CertPathValidatorUtilities;->getQualifierSet(Lorg/bouncycastle/asn1/ASN1Sequence;)Ljava/util/Set;
+
+    move-result-object v11
+
+    add-int/lit8 v0, v8, -0x1
+
+    aget-object v0, v3, v0
+
+    move v1, p0
+
+    :goto_4
+    invoke-interface {v0}, Ljava/util/List;->size()I
+
+    move-result v4
+
+    if-ge v1, v4, :cond_c
+
+    invoke-interface {v0, v1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v4
+
+    move-object v10, v4
+
+    check-cast v10, Lorg/bouncycastle/jcajce/PKIXPolicyNode;
+
+    invoke-virtual {v10}, Lorg/bouncycastle/jcajce/PKIXPolicyNode;->getExpectedPolicies()Ljava/util/Set;
+
+    move-result-object v4
+
+    invoke-interface {v4}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
+
+    move-result-object v4
+
+    :cond_9
+    :goto_5
+    invoke-interface {v4}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v6
+
+    if-eqz v6, :cond_b
+
+    invoke-interface {v4}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v6
+
+    instance-of v7, v6, Ljava/lang/String;
+
+    if-eqz v7, :cond_a
+
+    check-cast v6, Ljava/lang/String;
+
+    :goto_6
+    move-object v12, v6
+
+    goto :goto_7
+
+    :cond_a
+    instance-of v7, v6, Lorg/bouncycastle/asn1/ASN1ObjectIdentifier;
+
+    if-eqz v7, :cond_9
+
+    check-cast v6, Lorg/bouncycastle/asn1/ASN1ObjectIdentifier;
+
+    invoke-virtual {v6}, Lorg/bouncycastle/asn1/ASN1ObjectIdentifier;->getId()Ljava/lang/String;
+
+    move-result-object v6
+
+    goto :goto_6
+
+    :goto_7
+    invoke-virtual {v10}, Lorg/bouncycastle/jcajce/PKIXPolicyNode;->getChildren()Ljava/util/Iterator;
+
+    move-result-object v6
+
+    invoke-static {v6, v12}, Lorg/bouncycastle/jce/provider/CertPathValidatorUtilities;->findValidPolicy(Ljava/util/Iterator;Ljava/lang/String;)Lorg/bouncycastle/jcajce/PKIXPolicyNode;
+
+    move-result-object v6
+
+    if-nez v6, :cond_9
+
+    new-instance v9, Ljava/util/HashSet;
+
+    invoke-direct {v9}, Ljava/util/HashSet;-><init>()V
+
+    invoke-interface {v9, v12}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
+
+    new-instance v6, Lorg/bouncycastle/jcajce/PKIXPolicyNode;
+
+    new-instance v7, Ljava/util/ArrayList;
+
+    invoke-direct {v7}, Ljava/util/ArrayList;-><init>()V
+
+    const/4 v13, 0x0
+
+    invoke-direct/range {v6 .. v13}, Lorg/bouncycastle/jcajce/PKIXPolicyNode;-><init>(Ljava/util/List;ILjava/util/Set;Ljava/security/cert/PolicyNode;Ljava/util/Set;Ljava/lang/String;Z)V
+
+    invoke-virtual {v10, v6}, Lorg/bouncycastle/jcajce/PKIXPolicyNode;->addChild(Lorg/bouncycastle/jcajce/PKIXPolicyNode;)V
+
+    aget-object v7, v3, v8
+
+    invoke-interface {v7, v6}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    goto :goto_5
+
+    :cond_b
+    add-int/lit8 v1, v1, 0x1
+
+    goto :goto_4
+
+    :cond_c
+    invoke-static {v2, v3, v8}, Lorg/bouncycastle/jce/provider/CertPathValidatorUtilities;->removeChildlessPolicyNodes(Lorg/bouncycastle/jcajce/PKIXPolicyNode;[Ljava/util/List;I)Lorg/bouncycastle/jcajce/PKIXPolicyNode;
+
+    move-result-object v0
+
+    sget-object v1, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->CERTIFICATE_POLICIES:Ljava/lang/String;
+
+    invoke-static {v5, v1}, Lorg/bouncycastle/jce/provider/CertPathValidatorUtilities;->hasCriticalExtension(Ljava/security/cert/X509Certificate;Ljava/lang/String;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_d
+
+    aget-object v1, v3, v8
+
+    :goto_8
+    invoke-interface {v1}, Ljava/util/List;->size()I
+
+    move-result v2
+
+    if-ge p0, v2, :cond_d
+
+    invoke-interface {v1, p0}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Lorg/bouncycastle/jcajce/PKIXPolicyNode;
+
+    const/4 v4, 0x1
+
+    invoke-virtual {v2, v4}, Lorg/bouncycastle/jcajce/PKIXPolicyNode;->setCritical(Z)V
+
+    add-int/lit8 p0, p0, 0x1
+
+    goto :goto_8
+
+    :cond_d
+    invoke-static {v3}, Lorg/bouncycastle/jce/provider/CertPathValidatorUtilities;->checkPolicyTreeSize([Ljava/util/List;)V
+
+    return-object v0
+
+    :cond_e
+    const/4 p0, 0x0
+
+    return-object p0
+
+    :catch_1
+    move-exception v0
+
+    new-instance v2, Ljava/security/cert/CertPathValidatorException;
+
+    const-string v3, "Could not read certificate policies extension from certificate."
+
+    invoke-direct {v2, v3, v0, p0, p1}, Ljava/security/cert/CertPathValidatorException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;Ljava/security/cert/CertPath;I)V
+
+    throw v2
+.end method
+
+.method protected static processCertE(Ljava/security/cert/CertPath;ILorg/bouncycastle/jcajce/PKIXPolicyNode;)Lorg/bouncycastle/jcajce/PKIXPolicyNode;
+    .locals 2
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/security/cert/CertPathValidatorException;
+        }
+    .end annotation
+
+    invoke-virtual {p0}, Ljava/security/cert/CertPath;->getCertificates()Ljava/util/List;
+
+    move-result-object v0
+
+    invoke-interface {v0, p1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/security/cert/X509Certificate;
+
+    :try_start_0
+    sget-object v1, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->CERTIFICATE_POLICIES:Ljava/lang/String;
+
+    invoke-static {v0, v1}, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->getExtensionValue(Ljava/security/cert/X509Extension;Ljava/lang/String;)Lorg/bouncycastle/asn1/ASN1Primitive;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lorg/bouncycastle/asn1/ASN1Sequence;->getInstance(Ljava/lang/Object;)Lorg/bouncycastle/asn1/ASN1Sequence;
+
+    move-result-object p0
+    :try_end_0
+    .catch Lorg/bouncycastle/jce/provider/AnnotatedException; {:try_start_0 .. :try_end_0} :catch_0
+
+    if-nez p0, :cond_0
+
+    const/4 p0, 0x0
+
+    return-object p0
+
+    :cond_0
+    return-object p2
+
+    :catch_0
+    move-exception p2
+
+    new-instance v0, Ljava/security/cert/CertPathValidatorException;
+
+    const-string v1, "Could not read certificate policies extension from certificate."
+
+    invoke-direct {v0, v1, p2, p0, p1}, Ljava/security/cert/CertPathValidatorException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;Ljava/security/cert/CertPath;I)V
+
+    throw v0
+.end method
+
+.method protected static processCertF(Ljava/security/cert/CertPath;ILorg/bouncycastle/jcajce/PKIXPolicyNode;I)V
+    .locals 1
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/security/cert/CertPathValidatorException;
+        }
+    .end annotation
+
+    if-gtz p3, :cond_1
+
+    if-eqz p2, :cond_0
+
+    goto :goto_0
+
+    :cond_0
+    new-instance p2, Ljava/security/cert/CertPathValidatorException;
+
+    const-string p3, "No valid policy tree found when one expected."
+
+    const/4 v0, 0x0
+
+    invoke-direct {p2, p3, v0, p0, p1}, Ljava/security/cert/CertPathValidatorException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;Ljava/security/cert/CertPath;I)V
+
+    throw p2
+
+    :cond_1
+    :goto_0
+    return-void
+.end method
+
+.method protected static wrapupCertA(ILjava/security/cert/X509Certificate;)I
+    .locals 0
+
+    invoke-static {p1}, Lorg/bouncycastle/jce/provider/CertPathValidatorUtilities;->isSelfIssued(Ljava/security/cert/X509Certificate;)Z
+
+    move-result p1
+
+    if-nez p1, :cond_0
+
+    if-eqz p0, :cond_0
+
+    add-int/lit8 p0, p0, -0x1
+
+    :cond_0
+    return p0
+.end method
+
+.method protected static wrapupCertB(Ljava/security/cert/CertPath;II)I
+    .locals 3
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/security/cert/CertPathValidatorException;
+        }
+    .end annotation
+
+    invoke-virtual {p0}, Ljava/security/cert/CertPath;->getCertificates()Ljava/util/List;
+
+    move-result-object v0
+
+    invoke-interface {v0, p1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/security/cert/X509Certificate;
+
+    :try_start_0
+    sget-object v1, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->POLICY_CONSTRAINTS:Ljava/lang/String;
+
+    invoke-static {v0, v1}, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->getExtensionValue(Ljava/security/cert/X509Extension;Ljava/lang/String;)Lorg/bouncycastle/asn1/ASN1Primitive;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lorg/bouncycastle/asn1/ASN1Sequence;->getInstance(Ljava/lang/Object;)Lorg/bouncycastle/asn1/ASN1Sequence;
+
+    move-result-object v0
+    :try_end_0
+    .catch Lorg/bouncycastle/jce/provider/AnnotatedException; {:try_start_0 .. :try_end_0} :catch_1
+
+    if-eqz v0, :cond_2
+
+    invoke-virtual {v0}, Lorg/bouncycastle/asn1/ASN1Sequence;->getObjects()Ljava/util/Enumeration;
+
+    move-result-object v0
+
+    :cond_0
+    :goto_0
+    invoke-interface {v0}, Ljava/util/Enumeration;->hasMoreElements()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_2
+
+    invoke-interface {v0}, Ljava/util/Enumeration;->nextElement()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Lorg/bouncycastle/asn1/ASN1TaggedObject;
+
+    invoke-virtual {v1}, Lorg/bouncycastle/asn1/ASN1TaggedObject;->getTagNo()I
+
+    move-result v2
+
+    if-eqz v2, :cond_1
+
+    goto :goto_0
+
+    :cond_1
+    const/4 v2, 0x0
+
+    :try_start_1
+    invoke-static {v1, v2}, Lorg/bouncycastle/asn1/ASN1Integer;->getInstance(Lorg/bouncycastle/asn1/ASN1TaggedObject;Z)Lorg/bouncycastle/asn1/ASN1Integer;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Lorg/bouncycastle/asn1/ASN1Integer;->intValueExact()I
+
+    move-result v1
+    :try_end_1
+    .catch Ljava/lang/Exception; {:try_start_1 .. :try_end_1} :catch_0
+
+    if-nez v1, :cond_0
+
+    return v2
+
+    :catch_0
+    move-exception p2
+
+    new-instance v0, Ljava/security/cert/CertPathValidatorException;
+
+    const-string v1, "Policy constraints requireExplicitPolicy field could not be decoded."
+
+    invoke-direct {v0, v1, p2, p0, p1}, Ljava/security/cert/CertPathValidatorException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;Ljava/security/cert/CertPath;I)V
+
+    throw v0
+
+    :cond_2
+    return p2
+
+    :catch_1
+    move-exception p2
+
+    new-instance v0, Ljava/security/cert/CertPathValidatorException;
+
+    const-string v1, "Policy constraints could not be decoded."
+
+    invoke-direct {v0, v1, p2, p0, p1}, Ljava/security/cert/CertPathValidatorException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;Ljava/security/cert/CertPath;I)V
+
+    throw v0
+.end method
+
+.method protected static wrapupCertF(Ljava/security/cert/CertPath;ILjava/util/List;Ljava/util/Set;)V
+    .locals 2
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/security/cert/CertPathValidatorException;
+        }
+    .end annotation
+
+    invoke-virtual {p0}, Ljava/security/cert/CertPath;->getCertificates()Ljava/util/List;
+
+    move-result-object v0
+
+    invoke-interface {v0, p1}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/security/cert/X509Certificate;
+
+    invoke-interface {p2}, Ljava/util/List;->iterator()Ljava/util/Iterator;
+
+    move-result-object p2
+
+    :goto_0
+    invoke-interface {p2}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_0
+
+    :try_start_0
+    invoke-interface {p2}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Ljava/security/cert/PKIXCertPathChecker;
+
+    invoke-virtual {v1, v0, p3}, Ljava/security/cert/PKIXCertPathChecker;->check(Ljava/security/cert/Certificate;Ljava/util/Collection;)V
+    :try_end_0
+    .catch Ljava/security/cert/CertPathValidatorException; {:try_start_0 .. :try_end_0} :catch_1
+    .catch Ljava/lang/Exception; {:try_start_0 .. :try_end_0} :catch_0
+
+    goto :goto_0
+
+    :catch_0
+    move-exception p2
+
+    new-instance p3, Ljava/security/cert/CertPathValidatorException;
+
+    const-string v0, "Additional certificate path checker failed."
+
+    invoke-direct {p3, v0, p2, p0, p1}, Ljava/security/cert/CertPathValidatorException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;Ljava/security/cert/CertPath;I)V
+
+    throw p3
+
+    :catch_1
+    move-exception p2
+
+    new-instance p3, Ljava/security/cert/CertPathValidatorException;
+
+    invoke-virtual {p2}, Ljava/security/cert/CertPathValidatorException;->getMessage()Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-direct {p3, v0, p2, p0, p1}, Ljava/security/cert/CertPathValidatorException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;Ljava/security/cert/CertPath;I)V
+
+    throw p3
+
+    :cond_0
+    invoke-interface {p3}, Ljava/util/Set;->isEmpty()Z
+
+    move-result p2
+
+    if-eqz p2, :cond_1
+
+    return-void
+
+    :cond_1
+    new-instance p2, Ljava/security/cert/CertPathValidatorException;
+
+    invoke-static {p3}, Lorg/bouncycastle/jce/provider/RFC3280CertPathUtilities;->getUnsupportedCriticalExtensionMessage(Ljava/util/Set;)Ljava/lang/String;
+
+    move-result-object p3
+
+    const/4 v0, 0x0
+
+    invoke-direct {p2, p3, v0, p0, p1}, Ljava/security/cert/CertPathValidatorException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;Ljava/security/cert/CertPath;I)V
+
+    throw p2
+.end method
+
+.method protected static wrapupCertG(Ljava/security/cert/CertPath;Lorg/bouncycastle/jcajce/PKIXExtendedParameters;Ljava/util/Set;I[Ljava/util/List;Lorg/bouncycastle/jcajce/PKIXPolicyNode;Ljava/util/Set;)Lorg/bouncycastle/jcajce/PKIXPolicyNode;
+    .locals 6
+    .annotation system Ldalvik/annotation/Throws;
+        value = {
+            Ljava/security/cert/CertPathValidatorException;
+        }
+    .end annotation
+
+    invoke-virtual {p0}, Ljava/security/cert/CertPath;->getCertificates()Ljava/util/List;
+
+    move-result-object v0
+
+    invoke-interface {v0}, Ljava/util/List;->size()I
+
+    move-result v0
+
+    const-string v1, "Explicit policy requested but none available."
+
+    const/4 v2, 0x0
+
+    if-nez p5, :cond_1
+
+    invoke-virtual {p1}, Lorg/bouncycastle/jcajce/PKIXExtendedParameters;->isExplicitPolicyRequired()Z
+
+    move-result p1
+
+    if-nez p1, :cond_0
+
+    return-object v2
+
+    :cond_0
+    new-instance p1, Ljava/security/cert/CertPathValidatorException;
+
+    invoke-direct {p1, v1, v2, p0, p3}, Ljava/security/cert/CertPathValidatorException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;Ljava/security/cert/CertPath;I)V
+
+    throw p1
+
+    :cond_1
+    invoke-static {p2}, Lorg/bouncycastle/jce/provider/CertPathValidatorUtilities;->isAnyPolicy(Ljava/util/Set;)Z
+
+    move-result v3
+
+    const-string v4, "2.5.29.32.0"
+
+    const/4 v5, 0x0
+
+    if-eqz v3, :cond_8
+
+    invoke-virtual {p1}, Lorg/bouncycastle/jcajce/PKIXExtendedParameters;->isExplicitPolicyRequired()Z
+
+    move-result p1
+
+    if-eqz p1, :cond_7
+
+    invoke-interface {p6}, Ljava/util/Set;->isEmpty()Z
+
+    move-result p1
+
+    if-nez p1, :cond_6
+
+    new-instance p0, Ljava/util/HashSet;
+
+    invoke-direct {p0}, Ljava/util/HashSet;-><init>()V
+
+    move p1, v5
+
+    :goto_0
+    array-length p2, p4
+
+    if-ge p1, p2, :cond_4
+
+    aget-object p2, p4, p1
+
+    move p3, v5
+
+    :goto_1
+    invoke-interface {p2}, Ljava/util/List;->size()I
+
+    move-result v1
+
+    if-ge p3, v1, :cond_3
+
+    invoke-interface {p2, p3}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Lorg/bouncycastle/jcajce/PKIXPolicyNode;
+
+    invoke-virtual {v1}, Lorg/bouncycastle/jcajce/PKIXPolicyNode;->getValidPolicy()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v4, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_2
+
+    invoke-virtual {v1}, Lorg/bouncycastle/jcajce/PKIXPolicyNode;->getChildren()Ljava/util/Iterator;
+
+    move-result-object v1
+
+    :goto_2
+    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_2
+
+    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v2
+
+    invoke-interface {p0, v2}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
+
+    goto :goto_2
+
+    :cond_2
+    add-int/lit8 p3, p3, 0x1
+
+    goto :goto_1
+
+    :cond_3
+    add-int/lit8 p1, p1, 0x1
+
+    goto :goto_0
+
+    :cond_4
+    invoke-interface {p0}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
+
+    move-result-object p0
+
+    :goto_3
+    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result p1
+
+    if-eqz p1, :cond_5
+
+    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, Lorg/bouncycastle/jcajce/PKIXPolicyNode;
+
+    invoke-virtual {p1}, Lorg/bouncycastle/jcajce/PKIXPolicyNode;->getValidPolicy()Ljava/lang/String;
+
+    move-result-object p1
+
+    invoke-interface {p6, p1}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+
+    goto :goto_3
+
+    :cond_5
+    invoke-static {p5, p4, v0}, Lorg/bouncycastle/jce/provider/CertPathValidatorUtilities;->removeChildlessPolicyNodes(Lorg/bouncycastle/jcajce/PKIXPolicyNode;[Ljava/util/List;I)Lorg/bouncycastle/jcajce/PKIXPolicyNode;
+
+    move-result-object p0
+
+    return-object p0
+
+    :cond_6
+    new-instance p1, Ljava/security/cert/CertPathValidatorException;
+
+    invoke-direct {p1, v1, v2, p0, p3}, Ljava/security/cert/CertPathValidatorException;-><init>(Ljava/lang/String;Ljava/lang/Throwable;Ljava/security/cert/CertPath;I)V
+
+    throw p1
+
+    :cond_7
+    return-object p5
+
+    :cond_8
+    new-instance p0, Ljava/util/HashSet;
+
+    invoke-direct {p0}, Ljava/util/HashSet;-><init>()V
+
+    move p1, v5
+
+    :goto_4
+    array-length p3, p4
+
+    if-ge p1, p3, :cond_c
+
+    aget-object p3, p4, p1
+
+    move p6, v5
+
+    :goto_5
+    invoke-interface {p3}, Ljava/util/List;->size()I
+
+    move-result v1
+
+    if-ge p6, v1, :cond_b
+
+    invoke-interface {p3, p6}, Ljava/util/List;->get(I)Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Lorg/bouncycastle/jcajce/PKIXPolicyNode;
+
+    invoke-virtual {v1}, Lorg/bouncycastle/jcajce/PKIXPolicyNode;->getValidPolicy()Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v4, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v2
+
+    if-eqz v2, :cond_a
+
+    invoke-virtual {v1}, Lorg/bouncycastle/jcajce/PKIXPolicyNode;->getChildren()Ljava/util/Iterator;
+
+    move-result-object v1
+
+    :cond_9
+    :goto_6
+    invoke-interface {v1}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v2
+
+    if-eqz v2, :cond_a
+
+    invoke-interface {v1}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Lorg/bouncycastle/jcajce/PKIXPolicyNode;
+
+    invoke-virtual {v2}, Lorg/bouncycastle/jcajce/PKIXPolicyNode;->getValidPolicy()Ljava/lang/String;
+
+    move-result-object v3
+
+    invoke-virtual {v4, v3}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v3
+
+    if-nez v3, :cond_9
+
+    invoke-interface {p0, v2}, Ljava/util/Set;->add(Ljava/lang/Object;)Z
+
+    goto :goto_6
+
+    :cond_a
+    add-int/lit8 p6, p6, 0x1
+
+    goto :goto_5
+
+    :cond_b
+    add-int/lit8 p1, p1, 0x1
+
+    goto :goto_4
+
+    :cond_c
+    invoke-interface {p0}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
+
+    move-result-object p0
+
+    :cond_d
+    :goto_7
+    invoke-interface {p0}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result p1
+
+    if-eqz p1, :cond_e
+
+    invoke-interface {p0}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object p1
+
+    check-cast p1, Lorg/bouncycastle/jcajce/PKIXPolicyNode;
+
+    invoke-virtual {p1}, Lorg/bouncycastle/jcajce/PKIXPolicyNode;->getValidPolicy()Ljava/lang/String;
+
+    move-result-object p3
+
+    invoke-interface {p2, p3}, Ljava/util/Set;->contains(Ljava/lang/Object;)Z
+
+    move-result p3
+
+    if-nez p3, :cond_d
+
+    invoke-static {p5, p4, p1}, Lorg/bouncycastle/jce/provider/CertPathValidatorUtilities;->removePolicyNode(Lorg/bouncycastle/jcajce/PKIXPolicyNode;[Ljava/util/List;Lorg/bouncycastle/jcajce/PKIXPolicyNode;)Lorg/bouncycastle/jcajce/PKIXPolicyNode;
+
+    move-result-object p1
+
+    move-object p5, p1
+
+    goto :goto_7
+
+    :cond_e
+    invoke-static {p5, p4, v0}, Lorg/bouncycastle/jce/provider/CertPathValidatorUtilities;->removeChildlessPolicyNodes(Lorg/bouncycastle/jcajce/PKIXPolicyNode;[Ljava/util/List;I)Lorg/bouncycastle/jcajce/PKIXPolicyNode;
+
+    move-result-object p0
+
+    return-object p0
+.end method

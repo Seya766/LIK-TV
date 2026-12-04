@@ -4,7 +4,7 @@
     <content src="index.html"/>
     <feature name="http://tizen.org/feature/screen.size.normal.1080.1920"/>
     <feature name="http://tizen.org/feature/web.service"/>
-    <icon src="images/icon_3d_v2.png"/>
+    <icon src="icon.png"/>
     <name>lIK TV</name>
     <description>lIK TV para Samsung Tizen TV</description>
     <author href="https://liktv.local" email="dev@liktv.local">lIK TV</author>
