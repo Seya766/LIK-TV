@@ -33,10 +33,15 @@ Genera `dist/LIK-TV.wgt` **sin firma**. Para instalarlo en una TV Samsung hace f
 | `branding/` | Instrucciones y huecos para el logo que aporta el usuario |
 | `dist/` | WGT generado |
 
+## Estado del rebrand (completado)
+
+- ✅ APK recompilado y firmado: `dist/LIK-TV-Installer.apk`, package `com.liktv.installer`, etiqueta `Instalar lIK TV`, versión 0.1.0 (code 1), keystore propio `android/build/liktv.jks`.
+- ✅ Repo público: https://github.com/Seya766/LIK-TV
+- ✅ Release v0.1.0: https://github.com/Seya766/LIK-TV/releases/tag/v0.1.0 con `LIK-TV.wgt` y `LIK-TV-Installer.apk`. El instalador ya busca el asset `LIK-TV.wgt` en este repo.
+- ✅ Enlaces externos de marca (Telegram, Ko-fi, telegra.ph) reemplazados por enlaces al repo.
+
 ## Pendiente
 
 1. Logo/icono del usuario → reemplazar los PNG indicados en `branding/README.md`.
-2. Firmar el WGT y probar instalación por SDB en la TV.
-3. Rebrand completo del APK: cambiar el `package` de `com.example.tizenxupertvinstaller`, recompilar smali y firmar.
-4. Publicar un release propio con el asset `LIK-TV.wgt` y apuntar el instalador a él (hoy descarga del repo `tizenxupertv`).
-5. Sustituir los enlaces externos de marca (Telegram, Ko-fi, telegra.ph) y decidir si se mantienen los endpoints del portal IPTV original o se migran.
+2. Firmar el WGT con el certificado author/distributor del TV (flujo SVDCA). Requiere la cuenta Samsung del televisor; no se puede hacer sin esa credencial.
+3. Migrar relays/endpoints del portal IPTV original a infraestructura propia (hoy se conservan para que siga funcionando).
